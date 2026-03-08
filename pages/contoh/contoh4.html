@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Lapangan - Lunara Sports</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poetsen+One&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. BASE STYLES (Diambil dari style.css Anda) --- */
+        :root {
+            --primary-dark: #12211d;
+            --primary: #2d473f;
+            --primary-light: #1f7a63;
+            --accent: #00ff9d;
+            --accent-hover: #00cc7d;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --bg-light: #f4f4f4;
+            --font-heading: 'Poetsen One', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --radius: 15px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background-color: var(--bg-light); color: var(--text-dark); }
+        
+        /* Header Style */
+        header {
+            background-color: var(--primary);
+            padding: 15px 50px;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.5);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            top: 0;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: bold; letter-spacing: 2px; }
+        .logo img { height: 50px; width: 50px; object-fit: contain; }
+        .logo h1 { font-family: var(--font-heading); font-size: 24px; }
+        nav ul li { display: inline-block; margin: 0 18px; }
+        nav ul li a { text-decoration: none; color: var(--text-light); font-weight: bold; transition: 0.3s; }
+        nav ul li a:hover { color: var(--accent); }
+        .profil { width: 40px; height: 40px; border-radius: 50%; background-color: white; }
+
+        /* Footer Style */
+        footer { background-color: var(--primary-dark); padding: 50px 5%; display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between; color: white; margin-top: 50px;}
+        .footerlogo { display: flex; align-items: center; gap: 10px; font-family: var(--font-heading); }
+        .footerlogo img { width: 40px; }
+        .footer-title { margin-bottom: 20px; font-family: var(--font-heading); color: var(--accent); }
+
+        /* --- 2. BOOKING PAGE SPECIFIC STYLES --- */
+        
+        /* Layout Container (FLEXBOX REPLACEMENT) */
+        .main-container {
+            max-width: 1200px;
+            margin: 120px auto 50px;
+            padding: 0 20px;
+            display: flex; /* Ganti Grid ke Flex */
+            flex-wrap: wrap; /* Agar responsif turun ke bawah */
+            gap: 30px;
+            align-items: flex-start; /* Agar sidebar tidak stretch panjang ke bawah */
+        }
+
+        /* --- LEFT COLUMN: Selection & Details --- */
+        .left-panel {
+            flex: 1.8; /* Mengambil porsi 60% */
+            min-width: 300px; /* Batas minimal sebelum wrap */
+        }
+
+        /* 1. Field Selector (Pilihan Lapangan) */
+        .field-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .field-option {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: var(--radius);
+            padding: 15px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 140px;
+            text-align: center;
+        }
+
+        .field-option:hover { border-color: var(--primary-light); }
+        
+        .field-option.active {
+            border-color: var(--primary);
+            background-color: #e8fcf5;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(45, 71, 63, 0.2);
+        }
+
+        .field-option h3 { font-size: 16px; color: var(--primary-dark); margin-bottom: 5px; }
+        .field-option p { font-size: 13px; color: #666; font-weight: 500; }
+
+        /* 2. Field Detail Card (Gambar & Specs) */
+        .field-detail-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .field-image-container {
+            position: relative;
+            height: 350px;
+            width: 100%;
+        }
+
+        .field-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .rating-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .field-info { padding: 30px; }
+        .field-info h1 { font-family: var(--font-heading); color: var(--primary-dark); font-size: 28px; margin-bottom: 10px; }
+        .location { display: flex; align-items: center; gap: 8px; color: #666; margin-bottom: 20px; font-size: 14px; }
+
+        /* Specs Grid (FLEXBOX REPLACEMENT) */
+        .specs-grid {
+            display: flex; /* Ganti Grid ke Flex */
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .spec-item {
+            flex: 1 1 120px; /* Grow, Shrink, Basis 120px */
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-dark);
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .spec-item i { color: var(--primary); font-size: 16px; }
+
+        /* --- RIGHT COLUMN: Booking Form --- */
+        .right-panel {
+            flex: 1.2; /* Mengambil porsi 40% */
+            min-width: 300px;
+        }
+
+        .booking-sidebar {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px; /* Sticky saat scroll */
+        }
+
+        .sidebar-title {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Form Elements */
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 700; color: #888; margin-bottom: 8px; text-transform: uppercase; }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(45, 71, 63, 0.1); }
+
+        /* Slot Grid (FLEXBOX REPLACEMENT) */
+        .slot-legend { display: flex; gap: 15px; margin-bottom: 15px; font-size: 12px; }
+        .legend-item { display: flex; align-items: center; gap: 5px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot.available { border: 1px solid #ccc; background: white; }
+        .dot.selected { background: var(--primary); }
+        .dot.booked { background: #fee2e2; }
+
+        .time-grid {
+            display: flex; /* Ganti Grid ke Flex */
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .time-slot {
+            /* Membuat 4 kolom manual dengan calc */
+            width: calc(25% - 6px); 
+            padding: 10px 5px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .time-slot:hover { border-color: var(--primary); color: var(--primary); }
+        
+        .time-slot.selected {
+            background-color: var(--primary);
+            color: var(--accent);
+            border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(45, 71, 63, 0.3);
+        }
+
+        .time-slot.booked {
+            background-color: #fee2e2;
+            color: #ef4444;
+            border-color: #fca5a5;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* Summary & Button */
+        .price-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-top: 1px solid #eee;
+            margin-top: 10px;
+        }
+        .total-price { font-size: 24px; font-weight: 800; color: var(--primary); }
+
+        .btn-booking {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-booking:hover { background-color: var(--primary-light); transform: translateY(-2px); }
+        .btn-booking:disabled { background-color: #ccc; cursor: not-allowed; transform: none; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-container { flex-direction: column; } /* Stack vertikal */
+            .left-panel, .right-panel { flex: 1 1 100%; width: 100%; }
+            .booking-sidebar { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="assets/img/logo.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/33/33736.png'"> 
+            <h1>Lunara Sports</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="carilapangan.html">Cari Lapangan</a></li>
+                <li><a href="about.html">Tentang</a></li>
+            </ul>
+        </nav>
+        <div class="profil"><img src="https://i.pravatar.cc/150?img=3" alt="User" style="width:100%; height:100%; object-fit:cover;"></div>
+    </header>
+
+    <main class="main-container">
+        
+        <!-- KOLOM KIRI: Informasi Lapangan -->
+        <div class="left-panel">
+            
+            <!-- 1. Pilihan Lapangan -->
+            <div class="field-selector" id="fieldSelector">
+                <!-- Javascript will inject buttons here -->
+            </div>
+
+            <!-- 2. Detail Lapangan -->
+            <div class="field-detail-card" id="fieldDetailContainer">
+                <div class="field-image-container">
+                    <img id="fieldImage" src="" alt="Foto Lapangan">
+                    <div class="rating-badge">
+                        <i class="fa-solid fa-star" style="color: gold;"></i> <span id="fieldRating">4.8</span>
+                    </div>
+                </div>
+                
+                <div class="field-info">
+                    <h1 id="fieldName">Loading...</h1>
+                    <div class="location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Lunara Sports Arena, Gowa, Sulawesi Selatan</span>
+                    </div>
+                    
+                    <p id="fieldDesc" style="line-height: 1.6; color: #555;">
+                        Deskripsi lapangan akan muncul di sini.
+                    </p>
+
+                    <!-- Spesifikasi Grid -->
+                    <div class="specs-grid" id="fieldSpecs">
+                        <!-- Specs injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KOLOM KANAN: Form Booking -->
+        <div class="right-panel">
+            <div class="booking-sidebar">
+                <h3 class="sidebar-title">Pilih Jadwal Main</h3>
+
+                <!-- Input Tanggal -->
+                <div class="form-group">
+                    <label>Tanggal Booking</label>
+                    <input type="date" id="bookingDate" class="form-control">
+                </div>
+
+                <!-- Pilihan Jam -->
+                <div class="form-group">
+                    <label>Pilih Slot Waktu</label>
+                    <div class="slot-legend">
+                        <div class="legend-item"><div class="dot available"></div> Kosong</div>
+                        <div class="legend-item"><div class="dot selected"></div> Dipilih</div>
+                        <div class="legend-item"><div class="dot booked"></div> Terisi</div>
+                    </div>
+                    
+                    <div class="time-grid" id="slotContainer">
+                        <!-- Slot injected JS -->
+                    </div>
+                </div>
+
+                <!-- Form Data Diri -->
+                <div class="form-group">
+                    <label>Nama Pemesan</label>
+                    <input type="text" id="userName" placeholder="Contoh: Andi Pratama" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label>Metode Pembayaran</label>
+                    <select id="paymentMethod" class="form-control">
+                        <option value="Transfer QRIS">QRIS (Otomatis)</option>
+                        <option value="Transfer Bank">Transfer Bank (BCA/Mandiri)</option>
+                        <option value="Bayar di Lokasi">Bayar di Lokasi (DP 50%)</option>
+                    </select>
+                </div>
+
+                <!-- Total & Button -->
+                <div class="price-summary">
+                    <span style="font-size: 14px; font-weight: 600; color: #666;">Total Harga</span>
+                    <span class="total-price" id="totalPriceDisplay">Rp 0</span>
+                </div>
+
+                <button id="btnBook" class="btn-booking" onclick="sendToWhatsapp()" disabled>
+                    <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i>
+                    Booking Sekarang
+                </button>
+                <p style="font-size: 11px; color: #888; text-align: center; margin-top: 10px;">
+                    Invoice akan dikirim otomatis ke WhatsApp.
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footerlogo">
+            <img src="assets/img/logo.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/33/33736.png'">
+            <h1>Lunara Sports</h1>
+        </div>
+        <div class="footer-col">
+            <h3 class="footer-title">Kontak</h3>
+            <p><i class="fa-brands fa-whatsapp"></i> 082196683781</p>
+        </div>
+        <div class="footer-col">
+            <h3 class="footer-title">Alamat</h3>
+            <p>Jl. Veteran Bakung, Gowa</p>
+        </div>
+    </footer>
+
+    <!-- LOGIC SCRIPT -->
+    <script>
+        // --- 1. DATA LAPANGAN ---
+        const fieldsData = [
+            {
+                id: 'A',
+                name: 'Lapangan A (Vinyl Pro)',
+                price: 100000,
+                rating: '4.9',
+                desc: 'Lapangan lantai Vinyl standar internasional. Permukaan rata, grip maksimal, cocok untuk permainan cepat dan profesional. Full Indoor ber-AC.',
+                image: 'https://images.unsplash.com/photo-1518605348400-437731df4885?q=80&w=2070&auto=format&fit=crop',
+                specs: [
+                    { icon: 'fa-layer-group', text: 'Lantai Vinyl' },
+                    { icon: 'fa-ruler-combined', text: '25m x 15m' },
+                    { icon: 'fa-snowflake', text: 'Full AC' },
+                    { icon: 'fa-lightbulb', text: 'LED Terang' }
+                ],
+                bookedSlots: [14, 15, 20] // Simulasi jam terisi
+            },
+            {
+                id: 'B',
+                name: 'Lapangan B (Sintetis)',
+                price: 120000,
+                rating: '4.7',
+                desc: 'Rumput sintetis monofilament terbaru, empuk dan aman saat jatuh. Sensasi bermain seperti di lapangan rumput asli. Semi-Outdoor sirkulasi udara lancar.',
+                image: 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?q=80&w=2070&auto=format&fit=crop',
+                specs: [
+                    { icon: 'fa-seedling', text: 'Rumput Sintetis' },
+                    { icon: 'fa-ruler-combined', text: '26m x 16m' },
+                    { icon: 'fa-wind', text: 'Semi Outdoor' },
+                    { icon: 'fa-shoe-prints', text: 'Wajib Karet' }
+                ],
+                bookedSlots: [16, 17, 18]
+            },
+            {
+                id: 'C',
+                name: 'Lapangan C (Interlock)',
+                price: 85000,
+                rating: '4.5',
+                desc: 'Lantai Interlock Polypropylene. Tahan lama dan memiliki pantulan bola yang sangat baik. Pilihan ekonomis untuk latihan rutin tim kamu.',
+                image: 'https://images.unsplash.com/photo-1543351611-58f69d7c1781?q=80&w=1974&auto=format&fit=crop',
+                specs: [
+                    { icon: 'fa-border-all', text: 'Interlock' },
+                    { icon: 'fa-ruler-combined', text: '24m x 14m' },
+                    { icon: 'fa-wifi', text: 'Free Wifi' },
+                    { icon: 'fa-users', text: 'Tribun Mini' }
+                ],
+                bookedSlots: [19, 20, 21]
+            }
+        ];
+
+        // --- 2. STATE MANAGEMENT ---
+        let currentFieldId = 'A';
+        let selectedSlots = [];
+        const ADMIN_WA = "6282196683781"; 
+        
+        // --- 3. INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('bookingDate').valueAsDate = new Date();
+            renderFieldSelector();
+            loadFieldDetails(currentFieldId);
+        });
+
+        // --- 4. RENDER SELECTOR ---
+        function renderFieldSelector() {
+            const container = document.getElementById('fieldSelector');
+            container.innerHTML = '';
+
+            fieldsData.forEach(field => {
+                const btn = document.createElement('div');
+                btn.className = `field-option ${field.id === currentFieldId ? 'active' : ''}`;
+                btn.onclick = () => switchField(field.id);
+                btn.innerHTML = `
+                    <h3>Lapangan ${field.id}</h3>
+                    <p>Rp ${field.price.toLocaleString('id-ID')}/jam</p>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function switchField(id) {
+            currentFieldId = id;
+            selectedSlots = []; // Reset pilihan jam saat ganti lapangan
+            renderFieldSelector();
+            loadFieldDetails(id);
+            updateTotal(); // Reset harga
+        }
+
+        // --- 5. RENDER DETAILS & SLOTS ---
+        function loadFieldDetails(id) {
+            const field = fieldsData.find(f => f.id === id);
+            if(!field) return;
+
+            // Update UI Details
+            document.getElementById('fieldName').innerText = field.name;
+            document.getElementById('fieldDesc').innerText = field.desc;
+            document.getElementById('fieldRating').innerText = field.rating;
+            document.getElementById('fieldImage').src = field.image;
+
+            // Re-render Specs
+            const specsContainer = document.getElementById('fieldSpecs');
+            specsContainer.innerHTML = field.specs.map(spec => `
+                <div class="spec-item">
+                    <i class="fa-solid ${spec.icon}"></i>
+                    <span>${spec.text}</span>
+                </div>
+            `).join('');
+
+            // Render Slots
+            renderSlots(field.bookedSlots);
+        }
+
+        function renderSlots(bookedSlots) {
+            const container = document.getElementById('slotContainer');
+            container.innerHTML = '';
+            
+            const startHour = 8; // Buka jam 08:00
+            const endHour = 23;  // Tutup jam 23:00
+
+            for (let h = startHour; h < endHour; h++) {
+                const isBooked = bookedSlots.includes(h);
+                const isSelected = selectedSlots.includes(h);
+                const timeLabel = `${h.toString().padStart(2, '0')}:00`;
+
+                const div = document.createElement('div');
+                div.className = `time-slot ${isBooked ? 'booked' : ''} ${isSelected ? 'selected' : ''}`;
+                div.innerText = timeLabel;
+
+                if (!isBooked) {
+                    div.onclick = () => toggleSlot(h);
+                }
+
+                container.appendChild(div);
+            }
+        }
+
+        // --- 6. LOGIC BOOKING ---
+        function toggleSlot(hour) {
+            if (selectedSlots.includes(hour)) {
+                selectedSlots = selectedSlots.filter(h => h !== hour);
+            } else {
+                selectedSlots.push(hour);
+            }
+            selectedSlots.sort((a,b) => a-b);
+            
+            // Re-render slot visual
+            const field = fieldsData.find(f => f.id === currentFieldId);
+            renderSlots(field.bookedSlots);
+            updateTotal();
+        }
+
+        function updateTotal() {
+            const field = fieldsData.find(f => f.id === currentFieldId);
+            const total = selectedSlots.length * field.price;
+            
+            document.getElementById('totalPriceDisplay').innerText = 'Rp ' + total.toLocaleString('id-ID');
+
+            const btn = document.getElementById('btnBook');
+            if (selectedSlots.length > 0) {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i> Pesan via WA (Rp ${total/1000}rb)`;
+            } else {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i> Pilih Jadwal Dulu`;
+            }
+        }
+
+        // --- 7. WHATSAPP SENDER ---
+        function sendToWhatsapp() {
+            const name = document.getElementById('userName').value;
+            const date = document.getElementById('bookingDate').value;
+            const payment = document.getElementById('paymentMethod').value;
+            const field = fieldsData.find(f => f.id === currentFieldId);
+            const total = selectedSlots.length * field.price;
+
+            if (!name) {
+                alert("Mohon isi nama Anda terlebih dahulu!");
+                document.getElementById('userName').focus();
+                return;
+            }
+
+            const timeString = selectedSlots.map(h => `${h}:00`).join(', ');
+
+            const message = `
+*BOOKING BARU - LUNARA SPORTS* ⚽
+---------------------------
+🏟 *Lapangan:* ${field.name}
+👤 *Nama:* ${name}
+📅 *Tanggal:* ${date}
+⏰ *Jam:* ${timeString} (${selectedSlots.length} Jam)
+💰 *Total:* Rp ${total.toLocaleString('id-ID')}
+💳 *Metode:* ${payment}
+---------------------------
+Mohon konfirmasi ketersediaan dan info pembayaran. Terima kasih!
+            `.trim();
+
+            const url = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>

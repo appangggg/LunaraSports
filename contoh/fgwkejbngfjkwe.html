@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Jadwal & Booking - Admin Lapangan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jaro:opsz@6..72&family=Lora:ital,wght@0,400..700;1,400..700&family=Momo+Trust+Display&family=Pacifico&family=Poetsen+One&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&family=Rajdhani:wght@300;400;500;600;700&family=Rubik+80s+Fade&family=Rubik+Mono+One&display=swap');
+
+        :root {
+            --primary-dark: #12211d;
+            --primary: #2d473f;
+            --primary-light: #1f7a63;
+            --accent: #00ff9d;
+            --accent-hover: #00cc7d;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --text-muted: #666666;
+            --bg-light: #f4f4f4;
+            --bg-body: #d6d5d5;
+            --bg-white: #ffffff;
+            --border-color: #eeeeee;
+            
+            --font-heading: 'Poetsen One', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --radius: 15px;
+            --sidebar-width: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            font-family: var(--font-body);
+        }
+
+        /* --- SIDEBAR --- */
+        aside {
+            background-color: var(--primary-dark);
+            width: var(--sidebar-width);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: fixed; 
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .logo-aside {
+            display: flex;
+            padding: 28px;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #2a3d38;
+        }
+
+        .logo-aside img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .teks-logo {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .teks-logo h1 {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .teks-logo p {
+            color: #d6d5d5;
+            font-size: 10px;
+        }
+
+        .nav-aside {
+            display: flex;
+            flex-direction: column;
+            font-weight: 600;
+            list-style: none;
+            padding-top: 20px;
+        }
+
+        .nav-aside li a {
+            text-decoration: none;
+            color: var(--text-light);
+            padding: 12px 20px;
+            display: flex;
+            margin: 5px 15px;
+            border-radius: 10px;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-aside li a i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-aside li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Active State for Sidebar */
+        .nav-aside li.active a {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .logout-button {
+            padding: 20px 30px;
+            border-top: 1px solid #2a3d38;
+        }
+
+        .logout-button a {
+            color: #ff4d4d;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .logout-button a:hover {
+            color: #ff1a1a;
+        }
+
+        .logout-button i {
+            margin-right: 10px;
+        }
+
+        /* --- MAIN CONTENT --- */
+        main {
+            display: flex;
+            flex-direction: column;
+            margin-left: var(--sidebar-width); 
+            width: calc(100% - var(--sidebar-width)); 
+            min-height: 100vh; 
+        }
+
+        header {
+            background-color: var(--bg-white);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center; 
+            padding: 15px 30px;
+            position: sticky; 
+            top: 0; 
+            z-index: 999; 
+            box-shadow: var(--shadow);
+        }
+
+        .searchbar {
+            padding: 5px 15px;
+            background-color: var(--bg-body);
+            border-radius: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .searchbar input {
+            border: none;
+            background-color: transparent;
+            width: 300px;
+            padding: 8px 10px;
+            outline: none;
+            font-family: var(--font-body);
+        }
+
+        .profil-admin {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .profil-admin i {
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* --- PAGE HEADER --- */
+        .halaman-header {
+            padding: 30px 30px 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .judul-halaman h1 {
+            font-family: var(--font-heading);
+            color: var(--primary-dark);
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .judul-halaman p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* --- FILTER SECTION --- */
+        .filter-section {
+            margin: 0 30px 20px 30px;
+            background-color: var(--bg-white);
+            padding: 20px;
+            border-radius: var(--radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-item label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .filter-item input, .filter-item select {
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-family: var(--font-body);
+            outline: none;
+            background-color: #f9f9f9;
+        }
+
+        .btn-tambah {
+            background-color: var(--primary-dark);
+            color: var(--accent);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-tambah:hover {
+            background-color: var(--primary);
+        }
+
+        /* --- TABLE SECTION --- */
+        .table-container {
+            background-color: var(--bg-white);
+            padding: 25px;
+            margin: 0 30px 30px 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+
+        .table-container table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .table-container th {
+            padding: 15px 10px;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .table-container td {
+            padding: 15px 10px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        .table-container tr:hover td {
+            background-color: #fcfcfc;
+        }
+
+        .waktu-col {
+            font-weight: 700;
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+
+        .pemesan-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .pemesan-info strong {
+            color: var(--text-dark);
+        }
+
+        .pemesan-info span {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .status-tersedia {
+            background-color: #e6f9e6;
+            color: #28a745;
+            border: 1px solid #28a745;
+        }
+
+        .status-booked {
+            background-color: #e6f2ff;
+            color: #007bff;
+        }
+
+        .status-main {
+            background-color: #fff3cd;
+            color: #ffc107;
+        }
+
+        /* Action Buttons */
+        .aksi-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-aksi {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: var(--font-body);
+        }
+
+        .btn-detail {
+            background-color: #f0f0f0;
+            color: var(--text-dark);
+        }
+
+        .btn-book {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-family: var(--font-heading);
+            color: var(--primary-dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-body);
+        }
+
+        .modal-footer {
+            margin-top: 25px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-batal {
+            padding: 10px 20px;
+            border: none;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        .btn-simpan {
+            padding: 10px 20px;
+            border: none;
+            background-color: var(--primary-dark);
+            color: var(--accent);
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            aside { display: none; }
+            main { margin-left: 0; width: 100%; }
+            .filter-section { flex-direction: column; align-items: stretch; }
+            .filter-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside>
+        <div>
+            <div class="logo-aside">
+                <img src="https://cdn-icons-png.flaticon.com/512/5144/5144365.png" alt="Logo"> <!-- Placeholder logo -->
+                <div class="teks-logo">
+                    <h1>Admin Venue</h1>
+                    <p>Lap. Bulutangkis Aroepala</p>
+                </div>
+            </div>
+            <ul class="nav-aside">
+                <li><a href="#"><i class="fa-solid fa-house"></i>Ringkasan</a></li>
+                <li class="active"><a href="#"><i class="fa-solid fa-calendar-days"></i>Jadwal & Booking</a></li>
+                <li><a href="#"><i class="fa-solid fa-futbol"></i>Fasilitas Lapangan</a></li>
+                <li><a href="#"><i class="fa-solid fa-wallet"></i>Pendapatan</a></li>
+                <li><a href="#"><i class="fa-solid fa-shop"></i>Profil Venue</a></li>
+            </ul>
+        </div>
+        <div class="logout-button">
+            <a href="#"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HEADER -->
+        <header>
+            <div class="searchbar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Cari Nama atau ID Booking...">
+            </div>
+            <div class="profil-admin">
+                <i class="fa-solid fa-bell fa-xl"></i>
+                <i class="fa-solid fa-circle-user fa-2xl"></i>
+            </div>
+        </header>
+
+        <!-- PAGE TITLE -->
+        <section class="halaman-header">
+            <div class="judul-halaman">
+                <h1>Jadwal & Booking</h1>
+                <p>Atur jadwal lapangan dan kelola pemesanan secara efisien.</p>
+            </div>
+        </section>
+
+        <!-- FILTER & CONTROLS -->
+        <section class="filter-section">
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label>Pilih Tanggal</label>
+                    <input type="date" id="tanggalFilter" value="2023-11-01">
+                </div>
+                <div class="filter-item">
+                    <label>Pilih Lapangan</label>
+                    <select id="lapanganFilter">
+                        <option value="all">Semua Lapangan</option>
+                        <option value="1">Lapangan 1 (Karpet)</option>
+                        <option value="2">Lapangan 2 (Karpet)</option>
+                        <option value="3">Lapangan 3 (Sintetis)</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-tambah" onclick="openModal()">
+                <i class="fa-solid fa-plus"></i> Booking Manual
+            </button>
+        </section>
+
+        <!-- SCHEDULE TABLE -->
+        <section class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Waktu</th>
+                        <th>Lapangan</th>
+                        <th>Status</th>
+                        <th>Detail Pemesan</th>
+                        <th>Pembayaran</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Row 1: Booked & Playing -->
+                    <tr>
+                        <td class="waktu-col">08:00 - 09:00</td>
+                        <td>Lapangan 1</td>
+                        <td><span class="status-badge status-main">Sedang Main</span></td>
+                        <td>
+                            <div class="pemesan-info">
+                                <strong>Appang</strong>
+                                <span>ID: #LN-0045 | 081234567890</span>
+                            </div>
+                        </td>
+                        <td>Lunas (QRIS)</td>
+                        <td>
+                            <div class="aksi-buttons">
+                                <button class="btn-aksi btn-detail"><i class="fa-solid fa-eye"></i> Detail</button>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Row 2: Available -->
+                    <tr>
+                        <td class="waktu-col">09:00 - 10:00</td>
+                        <td>Lapangan 1</td>
+                        <td><span class="status-badge status-tersedia">Tersedia</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>
+                            <div class="aksi-buttons">
+                                <button class="btn-aksi btn-book" onclick="openModal('09:00', 'Lapangan 1')"><i class="fa-solid fa-cart-plus"></i> Book</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Row 3: Booked Upcoming -->
+                    <tr>
+                        <td class="waktu-col">10:00 - 12:00</td>
+                        <td>Lapangan 2</td>
+                        <td><span class="status-badge status-booked">Akan Datang</span></td>
+                        <td>
+                            <div class="pemesan-info">
+                                <strong>Asyfar</strong>
+                                <span>ID: #LN-0046 | 089876543210</span>
+                            </div>
+                        </td>
+                        <td>DP 50% (Transfer BNI)</td>
+                        <td>
+                            <div class="aksi-buttons">
+                                <button class="btn-aksi btn-detail"><i class="fa-solid fa-eye"></i> Detail</button>
+                                <button class="btn-aksi btn-detail" style="color:red"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Row 4: Available -->
+                    <tr>
+                        <td class="waktu-col">12:00 - 13:00</td>
+                        <td>Lapangan 1</td>
+                        <td><span class="status-badge status-tersedia">Tersedia</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>
+                            <div class="aksi-buttons">
+                                <button class="btn-aksi btn-book" onclick="openModal('12:00', 'Lapangan 1')"><i class="fa-solid fa-cart-plus"></i> Book</button>
+                            </div>
+                        </td>
+                    </tr>
+                     <!-- Row 5: Available -->
+                     <tr>
+                        <td class="waktu-col">12:00 - 13:00</td>
+                        <td>Lapangan 2</td>
+                        <td><span class="status-badge status-tersedia">Tersedia</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>
+                            <div class="aksi-buttons">
+                                <button class="btn-aksi btn-book" onclick="openModal('12:00', 'Lapangan 2')"><i class="fa-solid fa-cart-plus"></i> Book</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- MODAL BOOKING MANUAL -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tambah Booking Manual</h2>
+                <button class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nama Pemesan</label>
+                    <input type="text" placeholder="Masukkan nama pelanggan">
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp</label>
+                    <input type="number" placeholder="Contoh: 08123456789">
+                </div>
+                <div class="form-group" style="display: flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label>Lapangan</label>
+                        <select id="modalLapangan">
+                            <option>Lapangan 1</option>
+                            <option>Lapangan 2</option>
+                            <option>Lapangan 3</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Jam Main</label>
+                        <select id="modalJam">
+                            <option>08:00 - 09:00</option>
+                            <option>09:00 - 10:00</option>
+                            <option>10:00 - 11:00</option>
+                            <option>11:00 - 12:00</option>
+                            <option>12:00 - 13:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Status Pembayaran</label>
+                    <select>
+                        <option>Lunas (Cash)</option>
+                        <option>Lunas (Transfer/QRIS)</option>
+                        <option>DP (Uang Muka)</option>
+                        <option>Belum Bayar</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-batal" onclick="closeModal()">Batal</button>
+                <button class="btn-simpan" onclick="simpanBooking()">Simpan Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT FOR INTERACTIVITY -->
+    <script>
+        // Set today's date in filter
+        document.getElementById('tanggalFilter').valueAsDate = new Date();
+
+        // Modal Functions
+        const modal = document.getElementById('bookingModal');
+
+        function openModal(jam = null, lapangan = null) {
+            modal.classList.add('active');
+            
+            // Auto-fill if opened from a specific table row
+            if(jam) {
+                const jamSelect = document.getElementById('modalJam');
+                // Simple logic to select matching time (assuming format "HH:00 - HH:00")
+                for(let i=0; i<jamSelect.options.length; i++){
+                    if(jamSelect.options[i].text.startsWith(jam)){
+                        jamSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            if(lapangan) {
+                document.getElementById('modalLapangan').value = lapangan;
+            }
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        function simpanBooking() {
+            // Animasi / Alert sederhana untuk demonstrasi
+            const btn = document.querySelector('.btn-simpan');
+            const originalText = btn.innerText;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                closeModal();
+                // Di sistem asli, ini akan me-reload tabel atau menambahkan baris baru
+            }, 800);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

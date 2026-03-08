@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Lunara Sports</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poetsen+One&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #12211d;
+            --primary: #2d473f;
+            --primary-light: #1f7a63;
+            --accent: #00ff9d;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --bg-light: #f8f9fa;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+
+        /* Navigation */
+        header {
+            background-color: var(--primary);
+            padding: 15px 50px;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo h1 { font-family: 'Poetsen One', sans-serif; font-size: 22px; }
+        .logo img { height: 40px; }
+        
+        nav ul { list-style: none; display: flex; gap: 20px; }
+        nav ul li a { text-decoration: none; color: white; font-weight: 500; font-size: 14px; transition: 0.3s; }
+        nav ul li a:hover { color: var(--accent); }
+
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(rgba(18, 33, 29, 0.8), rgba(18, 33, 29, 0.8)), url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1200') center/cover;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .about-hero h2 { font-family: 'Poetsen One', sans-serif; font-size: 42px; margin-bottom: 10px; color: var(--accent); }
+        .about-hero p { max-width: 700px; font-size: 18px; font-weight: 300; }
+
+        /* Content Section */
+        section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
+
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .story-img img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
+        .story-text h3 { font-family: 'Poetsen One', sans-serif; font-size: 28px; color: var(--primary-dark); margin-bottom: 20px; }
+
+        /* Visi Misi Card */
+        .vision-mission { background: var(--primary-dark); color: white; border-radius: 20px; padding: 50px; margin-top: 50px; }
+        .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .vm-card h4 { font-family: 'Poetsen One', sans-serif; font-size: 24px; color: var(--accent); margin-bottom: 15px; }
+        .vm-card ul { list-style: none; }
+        .vm-card ul li { margin-bottom: 10px; display: flex; gap: 10px; }
+        .vm-card ul li i { color: var(--accent); margin-top: 5px; }
+
+        /* Stats Section */
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px;
+            background: white;
+            box-shadow: var(--shadow);
+            border-radius: var(--radius);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+        .stat-item { text-align: center; }
+        .stat-item h5 { font-size: 32px; font-weight: 700; color: var(--primary-light); }
+        .stat-item p { font-size: 14px; color: #666; font-weight: 600; text-transform: uppercase; }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 60px 5% 30px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-logo h1 { font-family: 'Poetsen One', sans-serif; margin-bottom: 20px; color: var(--accent); }
+        .footer-col h6 { font-size: 16px; margin-bottom: 20px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col p, .footer-col li { font-size: 14px; color: #ccc; margin-bottom: 10px; list-style: none; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a { color: white; font-size: 20px; transition: 0.3s; }
+        .social-links a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            nav { display: none; }
+            .story-grid, .vm-grid, footer { grid-template-columns: 1fr; }
+            .about-hero h2 { font-size: 32px; }
+            .stats-bar { flex-direction: column; gap: 30px; margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="https://via.placeholder.com/50" alt="Logo">
+            <h1>Lunara Sports</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="carilapangan.html">Cari Lapangan</a></li>
+                <li><a href="about.html" style="color:var(--accent)">Tentang Kami</a></li>
+            </ul>
+        </nav>
+        <div style="width: 40px; height: 40px; background: white; border-radius: 50%;"></div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <div class="about-hero">
+            <h2>Tentang Lunara Sports</h2>
+            <p>Platform booking olahraga #1 yang menghubungkan atlet dengan arena impian mereka di seluruh Indonesia.</p>
+        </div>
+
+        <!-- Stats Bar -->
+        <section style="padding: 0 5%;">
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <h5>50+</h5>
+                    <p>Lapangan Terdaftar</p>
+                </div>
+                <div class="stat-item">
+                    <h5>10k+</h5>
+                    <p>Pengguna Aktif</p>
+                </div>
+                <div class="stat-item">
+                    <h5>24/7</h5>
+                    <p>Layanan Booking</p>
+                </div>
+                <div class="stat-item">
+                    <h5>100%</h5>
+                    <p>Transaksi Aman</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Story -->
+        <section>
+            <div class="story-grid">
+                <div class="story-img">
+                    <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=800" alt="Cerita Kami">
+                </div>
+                <div class="story-text">
+                    <h3>Menghapus Hambatan untuk Berolahraga</h3>
+                    <p>Lunara Sports lahir dari kegelisahan para pecinta olahraga di Samata dan Gowa yang seringkali kesulitan menemukan jadwal lapangan yang pasti tanpa harus datang langsung atau menelepon berkali-kali.</p>
+                    <br>
+                    <p>Kami percaya bahwa teknologi harus memudahkan gaya hidup sehat. Dengan sistem real-time, kami memberikan kepastian slot waktu, kemudahan pembayaran, dan aksesibilitas ke berbagai jenis lapangan hanya dalam genggaman tangan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision & Mission -->
+        <section style="background: #f1f5f9; max-width: 100%; width: 100%;">
+            <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+                <div class="vision-mission">
+                    <div class="vm-grid">
+                        <div class="vm-card">
+                            <h4>Visi Kami</h4>
+                            <p>Menjadi ekosistem olahraga digital terbesar di Indonesia yang memberdayakan komunitas melalui teknologi, kemudahan akses, dan pengalaman yang menyenangkan.</p>
+                        </div>
+                        <div class="vm-card">
+                            <h4>Misi Kami</h4>
+                            <ul>
+                                <li><i class="fa-solid fa-check-circle"></i> Menyediakan platform pemesanan yang instan dan transparan.</li>
+                                <li><i class="fa-solid fa-check-circle"></i> Membantu pengelola lapangan meningkatkan efisiensi operasional.</li>
+                                <li><i class="fa-solid fa-check-circle"></i> Membangun komunitas olahraga yang solid melalui rating dan ulasan jujur.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values -->
+        <section>
+            <h3 style="text-align: center; margin-bottom: 40px; font-family: 'Poetsen One'; font-size: 28px;">Nilai-Nilai Kami</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 12px; box-shadow: var(--shadow);">
+                    <i class="fa-solid fa-bolt" style="font-size: 40px; color: var(--accent); margin-bottom: 20px;"></i>
+                    <h5 style="font-size: 18px; margin-bottom: 10px;">Kecepatan</h5>
+                    <p style="font-size: 14px; color: #666;">Booking lapangan favoritmu kurang dari 2 menit tanpa hambatan.</p>
+                </div>
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 12px; box-shadow: var(--shadow);">
+                    <i class="fa-solid fa-shield-halved" style="font-size: 40px; color: var(--accent); margin-bottom: 20px;"></i>
+                    <h5 style="font-size: 18px; margin-bottom: 10px;">Keamanan</h5>
+                    <p style="font-size: 14px; color: #666;">Transaksi terenkripsi dan sistem pembayaran yang terverifikasi aman.</p>
+                </div>
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 12px; box-shadow: var(--shadow);">
+                    <i class="fa-solid fa-users" style="font-size: 40px; color: var(--accent); margin-bottom: 20px;"></i>
+                    <h5 style="font-size: 18px; margin-bottom: 10px;">Komunitas</h5>
+                    <p style="font-size: 14px; color: #666;">Fokus pada kenyamanan atlet dan pertumbuhan ekosistem olahraga lokal.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-col">
+            <div class="footer-logo">
+                <h1>Lunara Sports</h1>
+            </div>
+            <p>Solusi modern untuk penyewaan lapangan futsal, badminton, basket, dan mini soccer di Sulawesi Selatan.</p>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h6>Tautan Cepat</h6>
+            <li><a href="index.html" style="color:#ccc; text-decoration:none;">Beranda</a></li>
+            <li><a href="carilapangan.html" style="color:#ccc; text-decoration:none;">Cari Lapangan</a></li>
+            <li><a href="about.html" style="color:#ccc; text-decoration:none;">Tentang Kami</a></li>
+            <li><a href="#" style="color:#ccc; text-decoration:none;">Bantuan (FAQ)</a></li>
+        </div>
+        <div class="footer-col">
+            <h6>Lokasi Kami</h6>
+            <p>Jl. Veteran Bakung, Samata, Kec. Somba Opu, Kabupaten Gowa, Sulawesi Selatan 90221</p>
+            <p><i class="fa-solid fa-envelope"></i> halo@lunarasports.com</p>
+            <p><i class="fa-solid fa-phone"></i> +62 821-9668-3781</p>
+        </div>
+    </footer>
+
+</body>
+</html>

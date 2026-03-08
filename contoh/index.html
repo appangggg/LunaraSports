@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeepOn - Daily Motivation</title>
+    <style>
+        /* Desain dasar agar terlihat seperti Dashboard modern */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Desain Card untuk Widget Motivasi KeepOn */
+        .keepon-quote-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 5px solid #2ecc71; /* Warna hijau simbol produktivitas */
+        }
+
+        .title {
+            color: #7f8c8d;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        #quote-text {
+            font-size: 22px;
+            color: #2c3e50;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            min-height: 80px; /* Menjaga ukuran card agar tidak lompat-lompat saat loading */
+        }
+
+        #quote-author {
+            font-size: 16px;
+            color: #95a5a6;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+
+        /* Tombol untuk refresh quotes secara manual */
+        .btn-refresh {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-refresh:hover {
+            background-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="keepon-quote-card">
+        <div class="title">KeepOn Daily Focus</div>
+        <div id="quote-text">"Mengambil data motivasi..."</div>
+        <div id="quote-author">- KeepOn System</div>
+        <button class="btn-refresh" onclick="fetchQuote()">Ganti Motivasi</button>
+    </div>
+
+    <script>
+        // 1. Menangkap elemen HTML yang akan diubah isinya
+        const teksQuote = document.getElementById('quote-text');
+        const teksAuthor = document.getElementById('quote-author');
+
+        // 2. Fungsi utama untuk memanggil API
+        function fetchQuote() {
+            // Efek loading sementara saat tombol diklik
+            teksQuote.innerText = "Memuat motivasi...";
+            teksAuthor.innerText = "";
+
+            // Memanggil API Random Quotes
+            fetch('https://dummyjson.com/quotes/random')  
+                .then(response => {
+                    // Mengecek apakah server API membalas dengan baik
+                    if (!response.ok) {
+                        throw new Error('Jaringan bermasalah');
+                    }
+                    return response.json(); // Mengubah respon ke JSON
+                })
+                .then(data => {
+                    // 3. Menampilkan data dari API ke layar
+                    teksQuote.innerText = `"${data.quote}"`;
+                    teksAuthor.innerText = `- ${data.author}`;
+                })
+                .catch(error => {
+                    // 4. Jika error (misal internet mati), gunakan kata-kata bawaan KeepOn
+                    console.error('Gagal mengambil API:', error);
+                    teksQuote.innerText = '"Tetap fokus dan selesaikan tugasmu! Distraksi adalah musuh terbesarmu hari ini."';
+                    teksAuthor.innerText = '- KeepOn Reminder';
+                });
+        }
+
+        // 5. Otomatis jalankan fungsi saat halaman pertama kali dibuka
+        fetchQuote();
+    </script>
+
+</body>
+</html>

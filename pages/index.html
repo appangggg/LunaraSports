@@ -1,0 +1,171 @@
+1<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../assets/css/style.css">    <title>Lunara Sports</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../assets/img/logo.png" alt="">
+            <h1>Lunara Sports</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="carilapangan1.html">Cari Lapangan</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+            </ul>
+        </nav>
+<!-- <div class="profil"></div> -->
+    </header>
+<main>
+<section class="hero-section">
+       <div class="judulhero">
+       <div class="badge">
+  <span class="dot"></span>
+  Platform Booking #1 di Indonesia
+</div>
+        <h1>Sewa Lapangan</h1>
+        <h1>Tanpa Ribet</h1>
+        <p>Cek jadwal real-time, pilih slot kosong, dan bayar otomatis. </p>
+        <p>Solusi modern untuk Futsal, Mini Soccer, Badminton, Padel dan Basket.</p>
+       </div>
+    </section>
+
+<section class="search">
+    <div class="container-search">
+        <div class="input-grup">
+            <label for="jenisolahraga">Pilih Olahraga</label>
+            <select name="piliholahraga" id="jenisolahraga">
+                <option value="Badminton">Badminton</option>
+                <option value="MinSoc">Mini Soccer</option>
+                <option value="Futsal">Futsal</option>
+                <option value="Padel">Padel</option>
+                <option value="Basket">Basket</option>
+            </select>
+        </div>
+
+        <div class="input-grup">
+            <label for="tanggal">Tanggal</label>
+            <input type="date" id="tanggal">
+        </div>
+
+        <div class="input-grup">
+            <label for="lokasi">Lokasi</label>
+            <div class="input-location">
+                <input type="text" id="lokasi" placeholder="Cari Kota/Tempat">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+        </div>
+
+        <button class="cari-jadwal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg>
+            Cari Jadwal
+        </button>
+    </div>
+</section>
+
+  <section class="kategori-olahraga">
+            <div class="section-title">
+                <h1>Jenis Olahraga</h1>
+                <p>Berbagai pilihan lapangan berkualitas untuk performa terbaikmu</p>
+            </div>
+            
+            <div class="jenis-container">
+                <div class="box-olahraga">
+                    <div class="icon-wrapper">
+                       <img src="../assets/img/shuttlecock.svg" class="icon">
+
+                    </div>
+                    <span>Badminton</span>
+                    <a href="#" class="link-booking">Lihat Lapangan  <i class="fa-solid fa-arrow-right"></i> </a>
+                </div>
+                <div class="box-olahraga">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-table-tennis-paddle-ball"></i>
+                    </div>
+                    <span>Padel</span>
+                    <a href="#" class="link-booking">Lihat Lapangan <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="box-olahraga">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-basketball"></i>
+                    </div>
+                    <span>Basket</span>
+                    <a href="#" class="link-booking">Lihat Lapangan <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="box-olahraga">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+                    <span>Mini Soccer</span>
+                    <a href="#" class="link-booking">Lihat Lapangan <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+<section class="alasanlunara" id="tentang">
+            <h1>Kenapa Memilih Lunara?</h1>
+            <p>Sistem booking modern untuk atlet modern</p>
+
+            <div class="alasan-flex">
+                <div class="alasan-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <h2>Instan & Realtime</h2>
+                    <p>Jadwal sinkron langsung dengan sistem lapangan. Apa yang kamu lihat adalah status terbaru tanpa perlu konfirmasi manual.</p>
+                </div>
+                
+                <div class="alasan-item">
+                    <i class="fa-solid fa-wallet"></i>
+                    <h2>Pembayaran Otomatis</h2>
+                    <p>Bayar via QRIS atau E-wallet. Selesai bayar, invoice dan bukti booking langsung terbit secara otomatis.</p>
+                </div>
+
+                <div class="alasan-item">
+                    <i class="fa-solid fa-star"></i>
+                    <h2>Rating Terverifikasi</h2>
+                    <p>Ulasan jujur dari komunitas pemain asli untuk membantumu memilih lapangan dengan kualitas rumput/lantai terbaik.</p>
+                </div>
+            </div>
+        </section>
+</main>
+<footer>
+
+     <div class="footer-col">
+          <h3 class="footer-title">KONTAK KAMI</h3>
+          <div class="contact-list">
+            <div class="contact-item">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>082196683781</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>082196683781</span>
+            </div>
+          </div>
+        </div>
+  
+    <div class="footer-col">
+          <h3 class="footer-title">ALAMAT</h3>
+          <p class="alamat">
+           Jl. Veteran Bakung, Samata,<br />
+            Kec. Somba Opu, Kabupaten<br />
+            Gowa, Sulawesi Selatan<br />
+            90221
+          </p>
+        </div>
+
+      <div class="footerlogo">
+        <img src="../assets/img/logo.png " alt="">
+        <h1>Lunara Sports</h1>
+    </div>
+</footer>
+<script src="../js/script.js"></script>
+</body>
+</html>

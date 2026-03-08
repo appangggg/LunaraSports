@@ -1,0 +1,1219 @@
+   /* 1. FONTS & IMPORTS */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jaro:opsz@6..72&family=Lora:ital,wght@0,400..700;1,400..700&family=Momo+Trust+Display&family=Pacifico&family=Poetsen+One&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rajdhani:wght@300;400;500;600;700&family=Rubik+80s+Fade&family=Rubik+Mono+One&display=swap');
+
+   /* 2. VARIABLES & RESET */
+:root {
+    /* Colors */
+    --primary-dark: #12211d;
+    --primary: #2d473f;
+    --primary-light: #1f7a63;
+    --accent: #00ff9d;
+    --accent-hover: #00cc7dz;
+    --text-light: #ffffff;
+    --text-dark: #333333;
+    --bg-light: #f4f4f4;
+    --hitam : black;
+    
+    /* 0 */
+    --font-heading: 'Poetsen One', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+    
+    /* Misc */
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    --radius: 15px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-light);
+}
+
+ /* HEADER & NAVIGATION */
+header {
+    background-color: var(--primary);
+    padding: 15px 50px;
+    color: var(--text-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.5);
+    position: fixed;
+    width: 100%;
+    z-index: 1000; 
+    top: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.logo img {
+    height: 50px;
+    width: 50px;
+    object-fit: contain;
+}
+
+.logo h1 {
+    font-family: var(--font-heading);
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 0 18px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: bold;
+    font-size: 14px;
+    font-family: var(--font-body);
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--accent);
+}
+
+.profil {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+   /* 4. HERO SECTION */
+.hero-section {
+    background-image: url('../img/herosectionfix.png');
+     background: linear-gradient(rgba(18, 33, 29, 0.8), rgba(18, 33, 29, 0.8)), url('../../assets/img/herosectionfix.png') center/cover;
+    background-size: cover;
+    background-position: center;
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+    text-align: center;
+    padding-top: 80px; /* Kompensasi fixed header */
+}
+
+.judulhero {
+    margin-top: -40px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--primary-light), #2ecc71);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.hero-section h1:first-of-type {
+    font-size: 4rem;
+    font-weight: 800;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    font-family: var(--font-body);
+}
+
+.hero-section h1:last-of-type {
+    font-size: 4rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.5);
+    font-family: var(--font-body);
+    color: #2ecc71;
+}
+
+.hero-section p {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-family: var(--font-body);
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+    font-weight: bold;
+}
+.hero-section p:last-of-type{
+    margin-top: 0px;
+}
+
+   /* 5. SEARCH CONTAINER */
+.search {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+.container-search {
+    display: flex;
+    max-width: 900px;
+    width: 95%;
+    justify-content: center;
+    align-items: flex-end;
+    background-color: whitesmoke;
+    padding: 30px 60px;
+    margin: -70px auto 0;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    gap: 15px;
+    border-radius: 60px;
+}
+
+.input-grup {
+    display: flex;
+    flex-direction: column;
+    flex: 1; 
+}
+
+.input-grup label {
+    font-size: 14px;
+    font-weight: 600;
+    color:var(--primary-light);
+    margin-bottom: 8px;
+}
+
+.input-grup input,
+.input-grup select {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background-color: white;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.input-grup input:focus {
+    border-color: var(--primary-light);
+}
+
+.input-location {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-location input {
+    width: 100%;
+    padding-right: 35px;
+}
+
+.input-location svg {
+    position: absolute;
+    right: 12px;
+    color: #888;
+    pointer-events: none;
+}
+
+.cari-jadwal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background-color:var(--primary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    height: 46px; 
+    transition: background 0.3s, transform 0.2s;
+}
+
+.cari-jadwal:hover {
+    background-color:  var(--accent);
+    transform: translateY(-2px);
+}
+
+/* Responsive: Tampilan Mobile */
+@media (max-width: 768px) {
+    .container-search {
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 20px;
+    }
+    
+    .input-grup {
+        width: 100%;
+    }
+}
+   /* 6. KATEGORI OLAHRAGA */
+.kategori-olahraga {
+    padding: 80px 5%;
+    text-align: center;
+    font-family: var(--font-body);
+}
+
+.section-title h1 {
+    font-size: 2rem;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.jenis-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.box-olahraga {
+    background: white;
+    width: 260px;
+    padding: 30px 20px;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.box-olahraga:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    border-color: var(--accent);
+}
+.icon-wrapper img {
+    width: 44px;
+    height: 44px;
+}
+
+.icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background-color: #e8fcf5;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    color: var(--black);
+    font-size: 32px;
+    transition: 0.3s;
+}
+
+
+.box-olahraga span {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: var(--primary-dark);
+}
+
+.link-booking {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.link-booking:hover {
+    gap: 10px;
+    color: var(--primary-light);
+}
+
+   /* 7. ALASAN LUNARA */
+.alasanlunara {
+            background-color: var(--primary-dark);
+            padding: 80px 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .alasanlunara h1 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .alasan-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 50px;
+            /* max-width: 1200px; */
+            margin-left: auto;
+            margin-right: auto;
+            justify-content:center ;
+        }
+
+        .alasan-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: left;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+            width: 400px;
+        }
+
+        .alasan-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+        }
+
+        .alasan-item i {
+            font-size: 36px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .alasan-item h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .alasan-item p {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+       
+
+   /* 8. FOOTER */
+footer {
+    background-color:#101f1a;
+    display: flex;
+    padding: 30px 25px;
+    justify-content: space-around;
+    flex-wrap: wrap; /* Agar responsif */
+    gap: 30px;
+}
+
+.footerlogo {
+    display: flex;
+    color: var(--text-light);
+    font-family: var(--font-heading);
+    align-self: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.footerlogo img {
+    width: 50px;
+    height: 50px;
+}
+
+.alamat {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-family: var(--font-body);
+}
+
+.footer-col {
+    min-width: 200px;
+}
+
+.footer-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--font-body);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-light);
+    font-family: var(--font-body);
+}
+
+.contact-item i {
+    font-size: 20px;
+    margin-right: 10px;
+    width: 25px;
+    text-align: center;
+}
+
+.contact-item .fa-whatsapp,
+.contact-item .fa-phone {
+    color: var(--text-light);
+}
+
+/* Daftar Lapangan Card */
+
+
+.lapangan-card {
+    background-color: white;
+    box-shadow: 0 0 5px 0 black;
+    display: flex;
+    flex-direction: column;
+    max-width: 320px;
+    border-radius: var(--radius);
+    margin: 10px;
+}
+
+.gambarlapangan {
+    display: flex;
+    /* justify-content: end; */
+    
+}
+
+.gambarlapangan img {
+    max-width: 320px;
+    border-radius: 15px 15px 0 0;
+    width: 100%;
+}
+.gambarlapangan .statuslapangan {
+    display: flex;
+    position: absolute;
+    margin: 10px 20px 0 0;
+    background-color: var(--accent);
+    color:var(#12211d) ;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 10px 0 0 10px;
+    
+}
+
+.keteranganlapangan {
+    padding: 20px;
+}
+
+.keteranganlapangan p {
+    color: var(--text-dark);
+    font-size: 13px;
+    margin:8px 0 12px 0 ;
+}
+.keteranganlapangan button {
+    background: none;
+    border: none;
+    background-color: var(--primary-dark);
+    padding: 10px;
+    width: 100%;
+    border-radius: 12px;
+    color:var(--bg-light);
+    font-weight: bold;
+}
+
+.lapangan {
+    margin: 15px 0 10px 10px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.jaraklapangan {
+    position:absolute ;
+    align-self: end;
+    background-color: black;
+    color: white;
+    margin: 0 0 10px 10px;
+    padding: 5px 8px;
+    font-size: 12px;
+    border-radius: 12px;
+}
+
+.infolapangan {
+     display: flex;
+     flex-direction: column;
+     justify-content:start ;
+     align-items: start;
+}
+.listnomorlapangan {
+    display: flex;
+    /* flex-wrap: wrap; */
+    justify-content: start;
+    max-width: 650px;
+    overflow: auto;
+    align-items: center;
+}
+
+.boxlistnomor {
+    background-color: white;
+    border: 1px solid grey;
+    border-radius: 15px;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content:center ;
+    align-items:center ;
+    font-weight: bold;
+    margin:0 0 10px 10px;
+}
+
+.boxlistnomor:hover {
+background-color: #101f1a;
+color: white;
+cursor: pointer;
+}
+
+
+.listlapangan {
+    margin: 20px 50px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    /* background-color: #00ff9d; */
+}
+.listlapangan-card{
+    background-color: white;
+    max-width: 650px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    /* display: flex; */
+    margin: 0 10px;
+}
+
+.listlapangan-gambar img {
+    max-width: 650px;
+    border-radius: var(--radius);
+}
+
+.listlapangan-gambar span {
+    position: absolute;
+    justify-self: end;
+    margin: 25px 25px 0 0;
+    background-color: white;
+    padding: 10px;
+    border-radius: 20px;
+}
+
+.listlapangan-gambar .fa-star {
+    color: gold;
+}
+.listlapangan-keterangan {
+    font-family: 'Poppins';
+    padding: 20px
+}
+
+.listlapangan-keterangan h3 {
+    font-size: 30px;
+    font-family:'Poetsen One';
+}
+
+.listlapangan-keterangan span {
+margin: 15px 0 5px 0;
+display: inline-block;
+color:#666;
+}
+.listlapangan-keterangan p{
+    color:#333333;
+    padding: 0 0 10px 0;
+}
+.listlapangan-keterangan .fa-location-dot {
+    color: #666;
+}
+
+.pilihjadwal{
+    background-color: white;
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: 0 0 10px 0 black;
+    max-width: 400px;
+    
+}
+
+.judul-pilihjadwal {
+    font-family: 'Poetsen One';
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.judul-pilihjadwal span {
+    background-color: #12211d;
+    width:28%;
+    height: 4px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.form-grup  {
+    width: 100%;
+    /* background-color: #00ff9d; */
+    display: flex;
+    flex-direction: column;
+}
+
+.form-grup label {
+    text-transform: uppercase;
+    font-family: 'Poppins';
+    color: #666;
+    font-weight: bold;
+}
+
+.slot-lapangan label {
+    text-transform: uppercase;
+    font-family: 'Poppins';
+    color: #666;
+    font-weight: bold;
+}
+
+.form-grup input {
+    margin: 10px 0;
+    padding: 15px;
+    border:1px solid #ddd;
+    border-radius: var(--radius);
+    /* border: none; */
+
+}
+
+.keterangan-slot {
+    display: flex;
+}
+
+.slot-item { 
+    margin: 0 10px;
+    display: flex;
+    align-items: center;
+}
+
+.slot-tersedia {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius);
+    background-color: #888;
+}
+
+.slot-terisi {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius);
+    background-color: red;
+}
+
+.slot-dipilih {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius);
+    background-color:green;
+}
+
+.slot-item span {
+    margin: 0 3px;
+}
+.daftarjamlapangan {
+    display: flex;
+    /* text-align:justify; */
+    /* flex-direction: column; */
+    justify-content: start;
+    align-items: center;
+    flex-wrap: wrap;
+
+}
+.jam {
+    /* background-color: #666; */
+    border: 1px solid gray;
+    color: black;
+    padding: 7px 15px;
+    border-radius: 10px;
+    display:flex;
+    margin: 5px 5px;
+    width: 75px;
+    justify-content:center ;
+font-weight:600;
+cursor: pointer;
+}
+
+.form-grup select {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    margin: 0 0 10px 0;
+
+}
+
+.keterangan-harga {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Poppins';
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.keterangan-harga p {
+    color: #666;
+}
+
+.keterangan-harga span {
+    color:#1f7a63;
+}
+
+.button-booking {
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+}
+
+.button-booking a {
+    background-color:#12211d;
+    color: white;
+    font-weight: bold;
+    padding: 15px;
+    justify-content: center;
+    display: flex;
+    text-decoration: none;
+    align-items: center;
+    margin: 10px 0;
+    border-radius: 15px;
+}
+
+.button-booking i {
+    margin: 0 10px;
+}
+
+.button-booking span {
+    color: #666;
+    font-size: small;
+    text-align: center;
+}
+
+.about-herosection {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.judul-about {
+    margin-top: 20px;
+    min-height: 50vh;
+     background: linear-gradient(rgba(18, 33, 29, 0.8), rgba(18, 33, 29, 0.8)), url('../assets/img/aboutherosction.png') center/cover;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-direction: column;
+}
+
+.judul-about h1  {
+    font-weight: bold;
+    font-family: 'Poetsen One';
+    color: #00ff9d;
+    padding: 10px;
+}
+
+.judul-about p {
+    font-family:  'Poppins' ;
+    font-weight: 700;
+    color: white;
+    max-width: 700px;
+    text-align: center;
+}
+
+.container-testimoni{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    margin-top: -70px;
+    max-width: 900px;
+    padding: 40px;
+    border-radius: 15px;
+
+}
+
+.testi {
+    margin: 0 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.testi h4 {
+    font-family: 'Poppins';
+    font-size: 40px;
+    color: #2ecc71;
+}
+
+.testi span {
+    color: #666;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.latarbelakang1 {
+    /* background-color: #00ff9d; */
+    display: flex;
+    justify-content:center;
+    align-items: start;
+    padding: 30px;
+
+}
+
+.latarbelakang img {
+    width: 400px;
+    height: 400px;
+    border-radius: 15px;
+}
+
+.tekslatarbelakang {
+    max-width: 600px;
+    padding: 0 0 0px 30px;
+}
+
+.tekslatarbelakang h1 {
+    font-family: 'Poetsen One';
+    max-width: 600px;
+}
+
+.tekslatarbelakang p {
+    padding:10px 0 10px 0 ;
+    text-align: justify;
+}
+
+.visimisi {
+    background-color:aliceblue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 90px;
+    
+}
+
+.container-visi {
+    width: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.container-visi p {
+    color: white;
+}
+
+.container-misi {
+    width: 500px;
+}
+.containervisimisi {
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    background-color: #101f1a;
+    padding: 60px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    border-radius: 15px;
+    gap: 10px;
+}
+
+.containervisimisi h1 {
+    font-family: 'Poetsen One';
+    color: #00ff9d;
+    padding: 0 0 20px 0;
+}
+
+.container-misi ul {
+    list-style: none;
+    color: white;
+}
+
+.fa-circle-check {
+    color:#00ff9d;
+    padding-right: 10px;
+}
+
+.nilainilaikami {
+    font-family: 'Poetsen One';
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 40px;
+}
+.nilainilaikami1 {
+    display: flex;
+    width: 1100px;
+    justify-content: center;
+    align-items: center;
+}
+
+.nilainilaikami h1 {
+    margin: 20px 0 20px 0;
+}
+
+.container-nilainilaikami {
+    background-color: white;
+    margin: 0 20px;
+    display: flex;
+    flex-direction: column;
+    padding: 60px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.container-nilainilaikami span {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.container-nilainilaikami p {
+    color: #666;
+    font-weight: 400;
+    font-size: 14px;
+    }
+
+.fa-bolt {
+    color: #00ff9d;
+    font-size: 60px;
+    display: flex;
+    justify-content: center;
+    margin: 10px;
+}
+.fa-shield-halved {
+    color: #00ff9d;
+    font-size: 60px;
+    display: flex;
+    justify-content: center;
+    margin: 10px;
+}
+.fa-people-group{
+    color: #00ff9d;
+    font-size: 60px;
+    display: flex;
+    justify-content: center;
+    margin: 10px;
+}
+
+/* page login */
+
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(rgba(18, 33, 29, 0.8), rgba(18, 33, 29, 0.8)), url('../assets/img/loginbg.png') center/cover;}
+ .login-wrapper {
+            background-color: white;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Dekorasi Header Card */
+        .login-header-bg {
+            background-color: var(--primary);
+            padding: 40px 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .brand-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .brand-logo img {
+            width:  40px;
+            color: var(--accent);
+        }
+
+        .brand-logo h1 {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .login-header-bg p {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* Form Area */
+        .login-body {
+            padding: 30px 40px 40px;
+        }
+
+        .input-grup {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-grup label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 8px;
+        }
+
+        .input-with-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            color: #888;
+            font-size: 16px;
+        }
+
+        .input-with-icon input {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            background-color: var(--bg-light);
+            font-size: 14px;
+            font-family: var(--font-body);
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-with-icon input:focus {
+            border-color: var(--primary-light);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(31, 122, 99, 0.1);
+        }
+
+        .input-with-icon input:focus + i {
+            color: var(--primary-light);
+        }
+
+        /* Lupa Password & Ingat Saya */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .forgot-password:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Tombol Login */
+        .btn-login {
+            width: 100%;
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-login:hover {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.3);
+        }
+
+        /* Footer / Daftar */
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .login-footer a {
+            color: var(--primary-light);
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 5px;
+            transition: color 0.3s;
+        }
+
+        .login-footer a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        /* Tombol Kembali ke Beranda */
+        .back-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            color: white;
+        }

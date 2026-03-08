@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <title>Cari Lapangan - Lunara Sports</title>
+</head>
+<body>
+      <header>
+        <div class="logo">
+            <img src="../assets/img/logo.png" alt="">
+            <h1>Lunara Sports</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="carilapangan1.html">Cari Lapangan</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+            </ul>
+        </nav>
+<div class="profil"></div>
+    </header>
+<main>
+    <br><br><br><br><br><br><br>
+
+<section class="search">
+    <div class="container-search">
+        <div class="input-grup">
+            <label for="jenisolahraga">Pilih Olahraga</label>
+            <select name="piliholahraga" id="jenisolahraga">
+                <option value="Badminton">Badminton</option>
+                <option value="MinSoc">Mini Soccer</option>
+                <option value="Futsal">Futsal</option>
+                <option value="Padel">Padel</option>
+                <option value="Basket">Basket</option>
+            </select>
+        </div>
+
+        <div class="input-grup">
+            <label for="tanggal">Tanggal</label>
+            <input type="date" id="tanggal">
+        </div>
+
+        <div class="input-grup">
+            <label for="lokasi">Lokasi</label>
+            <div class="input-location">
+                <input type="text" id="lokasi" placeholder="Cari Kota/Tempat">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+        </div>
+
+        <button class="cari-jadwal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg>
+            Cari Jadwal
+        </button>
+    </div>
+</section>
+<!-- <br><br> -->
+<section class="daftarlapangan">
+    <div class="lapangan">
+        <div class="lapangan-card">
+            <div class="gambarlapangan">
+                 <span class="statuslapangan">
+                    Outdoor
+                </span>
+                <img src="../assets/img/lapangan.jpg" alt="">
+               <span class="jaraklapangan"><i class="fa-solid fa-map"></i>  1.3 km dari Anda</span>
+            </div>
+            <div class="keteranganlapangan">
+            <h3>Nama Lapangan</h3>
+            <p><i class="fa-solid fa-location-dot"></i> Lokasi Lapangan</p>
+            <button>Lihat Jadwal</button>
+            </div>
+        </div>
+        
+        <div class="lapangan-card">
+            <div class="gambarlapangan">
+                 <span class="statuslapangan">
+                    Outdoor
+                </span>
+                <img src="../assets/img/lapangan.jpg" alt="">
+               <span class="jaraklapangan"><i class="fa-solid fa-map"></i>  1.3 km dari Anda</span>
+            </div>
+            <div class="keteranganlapangan">
+            <h3>Nama Lapangan</h3>
+            <p><i class="fa-solid fa-location-dot"></i> Lokasi Lapangan</p>
+            <button>Lihat Jadwal</button>
+            </div>
+        </div>
+
+        <div class="lapangan-card">
+            <div class="gambarlapangan">
+                 <span class="statuslapangan">
+                    Outdoor
+                </span>
+                <img src="../assets/img/lapangan.jpg" alt="">
+               <span class="jaraklapangan"><i class="fa-solid fa-map"></i>  1.3 km dari Anda</span>
+            </div>
+            <div class="keteranganlapangan">
+            <h3>Nama Lapangan</h3>
+            <p><i class="fa-solid fa-location-dot"></i> Lokasi Lapangan</p>
+            <button>Lihat Jadwal</button>
+            </div>
+        </div>
+
+        <div class="lapangan-card">
+            <div class="gambarlapangan">
+                 <span class="statuslapangan">
+                    Outdoor
+                </span>
+                <img src="../assets/img/lapangan.jpg" alt="">
+               <span class="jaraklapangan"><i class="fa-solid fa-map"></i>  1.3 km dari Anda</span>
+            </div>
+            <div class="keteranganlapangan">
+            <h3>Nama Lapangan</h3>
+            <p><i class="fa-solid fa-location-dot"></i> Lokasi Lapangan</p>
+            <button>Lihat Jadwal</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="listlapangan">
+<div class="infolapangan">
+ <div class="listnomorlapangan">
+        <div class="boxlistnomor">
+            <p>Lapangan 1</p>
+            <span>Rp.100.000/Jam</span>
+        </div>
+        <div class="boxlistnomor">
+            <p>Lapangan 2</p>
+            <span>Rp.100.000/Jam</span>
+        </div>
+        <div class="boxlistnomor">
+            <p>Lapangan 3</p>
+            <span>Rp.100.000/Jam</span>
+        </div>
+        <div class="boxlistnomor">
+            <p>Lapangan 4</p>
+            <span>Rp.100.000/Jam</span>
+        </div>  
+        <div class="boxlistnomor">
+            <p>Lapangan 5</p>
+            <span>Rp.100.000/Jam</span>
+        </div>
+    </div>
+<div class="listlapangan-card">
+    
+   
+    <div class="listlapangan-gambar">
+        <img src="../assets/img/lapangan.jpg" alt="">
+        <span><i class="fa-solid fa-star"></i> 4.9</span>
+    </div>
+
+    <div class="listlapangan-keterangan">
+        <h3>Lapangan A (Vinyl Pro)</h3>
+        <span><i class="fa-solid fa-location-dot"></i>  Lunara Sports Arena, Gowa, Sulawesi Selatan</span>
+            <p>Rumput sintetis monofilament terbaru, empuk dan aman saat jatuh. Sensasi bermain seperti di lapangan rumput asli. Semi-Outdoor sirkulasi udara lancar.</p>
+        <hr>
+        <span>
+            <i class="fa-solid fa-circle-info"></i>
+            Menggunakan lantai vinyl yang empuk serta pencahayaan LED yang terang
+        </span>
+    </div>
+
+</div>
+</div>
+
+
+<div class="pilihjadwal">
+    <div class="container-pilihjadwal">
+        <div class="judul-pilihjadwal">
+        <h3>Pilih Jadwal Main</h3>
+        <span></span>
+    </div>
+    <div class="form-grup">
+<label for="">Tanggal Booking</label>  
+<input type="date">  
+</div>
+
+<div class="slot-lapangan">
+    <label for="">Pilih Slot Waktu</label>
+    <div class="keterangan-slot">
+    <div class="slot-item"><div class="slot-tersedia"></div><span>Tersedia</span></div>
+    <div class="slot-item"><div class="slot-terisi"></div><span>Terisi</span></div>
+    <div class="slot-item"><div class="slot-dipilih"></div><span>Dipilih</span></div>
+</div>
+    <div class="daftarjamlapangan">
+        <span class="jam">08.00</span>
+        <span class="jam">09.00</span>
+        <span class="jam">10.00</span>
+        <span class="jam">11.00</span>
+        <span class="jam">12.00</span>
+        <span class="jam">13.00</span>
+        <span class="jam">14.00</span>
+        <span class="jam">15.00</span>
+        <span class="jam">16.00</span>
+        <span class="jam">17.00</span>
+        <span class="jam">18.00</span>
+        <span class="jam">19.00</span>
+        <span class="jam">20.00</span>
+        <span class="jam">21.00</span>
+        <span class="jam">22.00</span>
+        <span class="jam">23.00</span>
+
+    </div>
+</div>
+<div class="form-grup">
+    <label for="">Nama Pemesanan</label>
+    <input type="text" placeholder="Contoh: Appang">
+    <label for="">Metode Pembayaran</label>
+    <select name="" id="">
+        <option value="">Qris</option>
+        <option value="">Transfer Bank (BNI) N</option>
+        <option value="">Bayar di Tempat( DP 50% )</option>
+    </select>
+</div>
+<hr>
+<div class="keterangan-harga">
+    <p>Total Harga</p>
+    <span>Rp.1.000.000</span>
+</div>
+<div class="button-booking">
+<a href="">  <i class="fa-brands fa-whatsapp" ></i>Booking Sekarang</a>
+<span>Invoice akan dikirim otomatis ke WhatsApp.</span>
+</div>
+    
+</div>
+</div>
+
+        </section>
+
+</main>
+    <footer>
+
+     <div class="footer-col">
+          <h3 class="footer-title">KONTAK KAMI</h3>
+          <div class="contact-list">
+            <div class="contact-item">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>082196683781</span>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>082196683781</span>
+            </div>
+          </div>
+        </div>
+  
+    <div class="footer-col">
+          <h3 class="footer-title">ALAMAT</h3>
+          <p class="alamat">
+           Jl. Veteran Bakung, Samata,<br />
+            Kec. Somba Opu, Kabupaten<br />
+            Gowa, Sulawesi Selatan<br />
+            90221
+          </p>
+        </div>
+
+      <div class="footerlogo">
+        <img src="assets/img/logo.png " alt="">
+        <h1>Lunara Sports</h1>
+    </div>
+</footer>
+</body>
+</html>

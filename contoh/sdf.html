@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Fasilitas Lapangan - Admin Lapangan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jaro:opsz@6..72&family=Lora:ital,wght@0,400..700;1,400..700&family=Momo+Trust+Display&family=Pacifico&family=Poetsen+One&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&family=Rajdhani:wght@300;400;500;600;700&family=Rubik+80s+Fade&family=Rubik+Mono+One&display=swap');
+
+        :root {
+            --primary-dark: #12211d;
+            --primary: #2d473f;
+            --primary-light: #1f7a63;
+            --accent: #00ff9d;
+            --accent-hover: #00cc7d;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --text-muted: #666666;
+            --bg-light: #f4f4f4;
+            --bg-body: #d6d5d5;
+            --bg-white: #ffffff;
+            --border-color: #eeeeee;
+            
+            --font-heading: 'Poetsen One', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --radius: 15px;
+            --sidebar-width: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            font-family: var(--font-body);
+        }
+
+        /* --- SIDEBAR --- */
+        aside {
+            background-color: var(--primary-dark);
+            width: var(--sidebar-width);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: fixed; 
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .logo-aside {
+            display: flex;
+            padding: 28px;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #2a3d38;
+        }
+
+        .logo-aside img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .teks-logo {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .teks-logo h1 {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .teks-logo p {
+            color: #d6d5d5;
+            font-size: 10px;
+        }
+
+        .nav-aside {
+            display: flex;
+            flex-direction: column;
+            font-weight: 600;
+            list-style: none;
+            padding-top: 20px;
+        }
+
+        .nav-aside li a {
+            text-decoration: none;
+            color: var(--text-light);
+            padding: 12px 20px;
+            display: flex;
+            margin: 5px 15px;
+            border-radius: 10px;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-aside li a i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-aside li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Active State for Sidebar */
+        .nav-aside li.active a {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .logout-button {
+            padding: 20px 30px;
+            border-top: 1px solid #2a3d38;
+        }
+
+        .logout-button a {
+            color: #ff4d4d;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .logout-button a:hover {
+            color: #ff1a1a;
+        }
+
+        .logout-button i {
+            margin-right: 10px;
+        }
+
+        /* --- MAIN CONTENT --- */
+        main {
+            display: flex;
+            flex-direction: column;
+            margin-left: var(--sidebar-width); 
+            width: calc(100% - var(--sidebar-width)); 
+            min-height: 100vh; 
+        }
+
+        header {
+            background-color: var(--bg-white);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center; 
+            padding: 15px 30px;
+            position: sticky; 
+            top: 0; 
+            z-index: 999; 
+            box-shadow: var(--shadow);
+        }
+
+        .searchbar {
+            padding: 5px 15px;
+            background-color: var(--bg-body);
+            border-radius: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .searchbar input {
+            border: none;
+            background-color: transparent;
+            width: 300px;
+            padding: 8px 10px;
+            outline: none;
+            font-family: var(--font-body);
+        }
+
+        .profil-admin {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .profil-admin i {
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* --- PAGE HEADER --- */
+        .halaman-header {
+            padding: 30px 30px 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .judul-halaman h1 {
+            font-family: var(--font-heading);
+            color: var(--primary-dark);
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .judul-halaman p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* --- FILTER SECTION --- */
+        .filter-section {
+            margin: 0 30px 20px 30px;
+            background-color: var(--bg-white);
+            padding: 20px;
+            border-radius: var(--radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-item label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .filter-item select {
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-family: var(--font-body);
+            outline: none;
+            background-color: #f9f9f9;
+            min-width: 150px;
+        }
+
+        .btn-tambah {
+            background-color: var(--primary-dark);
+            color: var(--accent);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-tambah:hover {
+            background-color: var(--primary);
+        }
+
+        /* --- GRID FASILITAS --- */
+        .fasilitas-container {
+            margin: 0 30px 30px 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .fasilitas-card {
+            background-color: var(--bg-white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fasilitas-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-img {
+            height: 160px;
+            background-color: var(--primary-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 60px;
+            position: relative;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0; left: 0;
+            opacity: 0.8;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-aktif {
+            background-color: #00ff9d;
+            color: #12211d;
+        }
+
+        .status-perbaikan {
+            background-color: #ff4d4d;
+            color: white;
+        }
+
+        .card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-type {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 15px;
+            display: inline-block;
+            background-color: #f0f0f0;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .card-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .card-price span {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .card-features {
+            list-style: none;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card-features li {
+            font-size: 13px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-features li i {
+            color: var(--primary-light);
+            font-size: 14px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-card {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-edit {
+            background-color: var(--bg-body);
+            color: var(--primary-dark);
+        }
+
+        .btn-edit:hover {
+            background-color: #c0c0c0;
+        }
+
+        .btn-delete {
+            background-color: #ffeeee;
+            color: #ff4d4d;
+        }
+
+        .btn-delete:hover {
+            background-color: #ffdddd;
+        }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-family: var(--font-heading);
+            color: var(--primary-dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+            margin-top: 5px;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background-color: #f0faf6;
+        }
+
+        .upload-area.dragover {
+            border-color: var(--accent-hover);
+            background-color: #e6fff4;
+        }
+
+        .upload-area i {
+            color: var(--primary-light);
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .upload-area span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        #previewContainer {
+            display: none;
+            margin-top: 15px;
+            position: relative;
+        }
+
+        #previewContainer img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        #removePreview {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-footer {
+            margin-top: 25px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-batal {
+            padding: 10px 20px;
+            border: none;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        .btn-simpan {
+            padding: 10px 20px;
+            border: none;
+            background-color: var(--primary-dark);
+            color: var(--accent);
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            aside { display: none; }
+            main { margin-left: 0; width: 100%; }
+            .filter-section { flex-direction: column; align-items: stretch; }
+            .filter-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside>
+        <div>
+            <div class="logo-aside">
+                <img src="https://cdn-icons-png.flaticon.com/512/5144/5144365.png" alt="Logo">
+                <div class="teks-logo">
+                    <h1>Admin Venue</h1>
+                    <p>Lap. Bulutangkis Aroepala</p>
+                </div>
+            </div>
+            <ul class="nav-aside">
+                <li><a href="#"><i class="fa-solid fa-house"></i>Ringkasan</a></li>
+                <li><a href="#"><i class="fa-solid fa-calendar-days"></i>Jadwal & Booking</a></li>
+                <li class="active"><a href="#"><i class="fa-solid fa-vector-square"></i>Fasilitas Lapangan</a></li>
+                <li><a href="#"><i class="fa-solid fa-wallet"></i>Pendapatan</a></li>
+                <li><a href="#"><i class="fa-solid fa-shop"></i>Profil Venue</a></li>
+            </ul>
+        </div>
+        <div class="logout-button">
+            <a href="#"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HEADER -->
+        <header>
+            <div class="searchbar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Cari fasilitas atau nama lapangan...">
+            </div>
+            <div class="profil-admin">
+                <i class="fa-solid fa-bell fa-xl"></i>
+                <i class="fa-solid fa-circle-user fa-2xl"></i>
+            </div>
+        </header>
+
+        <!-- PAGE TITLE -->
+        <section class="halaman-header">
+            <div class="judul-halaman">
+                <h1>Fasilitas Lapangan</h1>
+                <p>Kelola daftar lapangan, harga sewa, tipe lantai, dan fasilitas yang tersedia.</p>
+            </div>
+        </section>
+
+        <!-- FILTER & CONTROLS -->
+        <section class="filter-section">
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label>Tipe Lapangan</label>
+                    <select id="tipeFilter">
+                        <option value="all">Semua Tipe</option>
+                        <option value="karpet">Karpet (Vinyl)</option>
+                        <option value="semen">Semen (Hard Court)</option>
+                        <option value="sintetis">Rumput Sintetis</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Status</label>
+                    <select id="statusFilter">
+                        <option value="all">Semua Status</option>
+                        <option value="aktif">Aktif</option>
+                        <option value="perbaikan">Perbaikan (Maintenance)</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-tambah" onclick="openModal()">
+                <i class="fa-solid fa-plus"></i> Tambah Lapangan
+            </button>
+        </section>
+
+        <!-- FASILITAS CARDS GRID -->
+        <section class="fasilitas-container">
+            
+            <!-- Card 1 -->
+            <div class="fasilitas-card">
+                <div class="card-img">
+                    <span class="status-badge status-aktif">Aktif</span>
+                    <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&q=80&w=600" alt="Lapangan 1">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Lapangan 1</div>
+                    <span class="card-type">Karpet Vinyl BWF</span>
+                    <div class="card-price">Rp 50.000 <span>/ Jam</span></div>
+                    <ul class="card-features">
+                        <li><i class="fa-solid fa-circle-check"></i> Pencahayaan LED 400 Lux</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Kursi Wasit Standard</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Papan Skor Digital</li>
+                    </ul>
+                    <div class="card-actions">
+                        <button class="btn-card btn-edit" onclick="openModal('Lapangan 1')"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                        <button class="btn-card btn-delete"><i class="fa-solid fa-trash"></i> Hapus</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="fasilitas-card">
+                <div class="card-img" style="background-color: #265c50;">
+                    <span class="status-badge status-aktif">Aktif</span>
+                    <img src="https://images.unsplash.com/photo-1599158150601-141ea0eb0a65?auto=format&fit=crop&q=80&w=600" alt="Lapangan 2">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Lapangan 2</div>
+                    <span class="card-type">Karpet Vinyl BWF</span>
+                    <div class="card-price">Rp 50.000 <span>/ Jam</span></div>
+                    <ul class="card-features">
+                        <li><i class="fa-solid fa-circle-check"></i> Pencahayaan LED 400 Lux</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Kursi Wasit Standard</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Papan Skor Digital</li>
+                    </ul>
+                    <div class="card-actions">
+                        <button class="btn-card btn-edit" onclick="openModal('Lapangan 2')"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                        <button class="btn-card btn-delete"><i class="fa-solid fa-trash"></i> Hapus</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="fasilitas-card">
+                <div class="card-img" style="background-color: #3b3b3b;">
+                    <span class="status-badge status-perbaikan">Maintenance</span>
+                    <img src="https://images.unsplash.com/photo-1526413410115-f5b2b2f5b61e?auto=format&fit=crop&q=80&w=600" alt="Lapangan 3" style="filter: grayscale(80%);">
+                </div>
+                <div class="card-content">
+                    <div class="card-title">Lapangan 3</div>
+                    <span class="card-type">Semen (Hard Court)</span>
+                    <div class="card-price">Rp 35.000 <span>/ Jam</span></div>
+                    <ul class="card-features">
+                        <li><i class="fa-solid fa-circle-check"></i> Pencahayaan LED Standard</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Papan Skor Manual</li>
+                        <li style="color: #ff4d4d;"><i class="fa-solid fa-triangle-exclamation" style="color: #ff4d4d;"></i> Sedang pengecatan ulang lantai</li>
+                    </ul>
+                    <div class="card-actions">
+                        <button class="btn-card btn-edit" onclick="openModal('Lapangan 3')"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                        <button class="btn-card btn-delete"><i class="fa-solid fa-trash"></i> Hapus</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- MODAL TAMBAH/EDIT LAPANGAN -->
+    <div class="modal-overlay" id="fasilitasModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tambah Lapangan</h2>
+                <button class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nama Lapangan</label>
+                    <input type="text" id="inputNama" placeholder="Contoh: Lapangan 4">
+                </div>
+                <div class="form-group" style="display: flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label>Tipe Permukaan</label>
+                        <select id="inputTipe">
+                            <option>Karpet Vinyl</option>
+                            <option>Semen (Hard Court)</option>
+                            <option>Rumput Sintetis</option>
+                            <option>Kayu (Parquet)</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Harga per Jam (Rp)</label>
+                        <input type="number" placeholder="Contoh: 50000">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Status Lapangan</label>
+                    <select>
+                        <option>Aktif (Bisa disewa)</option>
+                        <option>Perbaikan (Maintenance)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Foto Lapangan</label>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fa-solid fa-cloud-arrow-up fa-2x"></i>
+                        <p>Tarik & Lepas gambar di sini atau <span>Pilih File</span></p>
+                        <input type="file" id="inputFoto" accept="image/*" hidden>
+                    </div>
+                    <div id="previewContainer">
+                        <img id="previewImg" src="" alt="Preview">
+                        <button id="removePreview" onclick="hapusPreview(event)"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Fasilitas Tambahan (Pisahkan dengan koma)</label>
+                    <textarea placeholder="Contoh: Pencahayaan LED 400 Lux, Kursi Wasit, Papan Skor Digital..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-batal" onclick="closeModal()">Batal</button>
+                <button class="btn-simpan" onclick="simpanFasilitas()">Simpan Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT FOR INTERACTIVITY -->
+    <script>
+        const modal = document.getElementById('fasilitasModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const inputNama = document.getElementById('inputNama');
+
+        // Elemen untuk Upload Gambar
+        const uploadArea = document.getElementById('uploadArea');
+        const inputFoto = document.getElementById('inputFoto');
+        const previewContainer = document.getElementById('previewContainer');
+        const previewImg = document.getElementById('previewImg');
+
+        function openModal(namaLapangan = null) {
+            modal.classList.add('active');
+            
+            // Jika ada parameter nama, berarti mode edit
+            if(namaLapangan) {
+                modalTitle.innerText = "Edit Lapangan";
+                inputNama.value = namaLapangan;
+            } else {
+                modalTitle.innerText = "Tambah Lapangan Baru";
+                inputNama.value = "";
+                hapusPreview(); // Reset preview foto saat tambah baru
+            }
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        function simpanFasilitas() {
+            // Animasi / Alert sederhana untuk demonstrasi
+            const btn = document.querySelector('.btn-simpan');
+            const originalText = btn.innerText;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                closeModal();
+                // Di sistem asli, ini akan me-reload card atau melakukan request API
+            }, 800);
+        }
+
+        // --- LOGIK DRAG & DROP FOTO ---
+        
+        // Klik area upload untuk membuka file dialog
+        uploadArea.addEventListener('click', () => {
+            inputFoto.click();
+        });
+
+        // Menangani file yang dipilih dari dialog
+        inputFoto.addEventListener('change', function() {
+            const file = this.files[0];
+            tampilkanPreview(file);
+        });
+
+        // Drag & Drop event listeners
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            
+            const file = e.dataTransfer.files[0];
+            if(file && file.type.startsWith('image/')) {
+                inputFoto.files = e.dataTransfer.files; // Set file ke input
+                tampilkanPreview(file);
+            }
+        });
+
+        // Fungsi untuk menampilkan gambar
+        function tampilkanPreview(file) {
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    uploadArea.style.display = 'none';
+                    previewContainer.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Fungsi untuk menghapus gambar preview
+        function hapusPreview(e) {
+            if(e) e.preventDefault(); // Mencegah submit form jika ada
+            inputFoto.value = ''; // Kosongkan input
+            previewImg.src = '';
+            uploadArea.style.display = 'block';
+            previewContainer.style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

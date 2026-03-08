@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Profil Venue - Admin Lapangan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jaro:opsz@6..72&family=Lora:ital,wght@0,400..700;1,400..700&family=Momo+Trust+Display&family=Pacifico&family=Poetsen+One&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&family=Rajdhani:wght@300;400;500;600;700&family=Rubik+80s+Fade&family=Rubik+Mono+One&display=swap');
+
+        :root {
+            --primary-dark: #12211d;
+            --primary: #2d473f;
+            --primary-light: #1f7a63;
+            --accent: #00ff9d;
+            --accent-hover: #00cc7d;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --text-muted: #666666;
+            --bg-light: #f4f4f4;
+            --bg-body: #d6d5d5;
+            --bg-white: #ffffff;
+            --border-color: #eeeeee;
+            
+            --font-heading: 'Poetsen One', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --radius: 15px;
+            --sidebar-width: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            font-family: var(--font-body);
+        }
+
+        /* --- SIDEBAR --- */
+        aside {
+            background-color: var(--primary-dark);
+            width: var(--sidebar-width);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: fixed; 
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .logo-aside {
+            display: flex;
+            padding: 28px;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #2a3d38;
+        }
+
+        .logo-aside img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+        }
+
+        .teks-logo {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .teks-logo h1 {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .teks-logo p {
+            color: #d6d5d5;
+            font-size: 10px;
+        }
+
+        .nav-aside {
+            display: flex;
+            flex-direction: column;
+            font-weight: 600;
+            list-style: none;
+            padding-top: 20px;
+        }
+
+        .nav-aside li a {
+            text-decoration: none;
+            color: var(--text-light);
+            padding: 12px 20px;
+            display: flex;
+            margin: 5px 15px;
+            border-radius: 10px;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-aside li a i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-aside li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Active State for Sidebar */
+        .nav-aside li.active a {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .logout-button {
+            padding: 20px 30px;
+            border-top: 1px solid #2a3d38;
+        }
+
+        .logout-button a {
+            color: #ff4d4d;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .logout-button a:hover {
+            color: #ff1a1a;
+        }
+
+        .logout-button i {
+            margin-right: 10px;
+        }
+
+        /* --- MAIN CONTENT --- */
+        main {
+            display: flex;
+            flex-direction: column;
+            margin-left: var(--sidebar-width); 
+            width: calc(100% - var(--sidebar-width)); 
+            min-height: 100vh; 
+        }
+
+        header {
+            background-color: var(--bg-white);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center; 
+            padding: 15px 30px;
+            position: sticky; 
+            top: 0; 
+            z-index: 999; 
+            box-shadow: var(--shadow);
+        }
+
+        .searchbar {
+            padding: 5px 15px;
+            background-color: var(--bg-body);
+            border-radius: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .searchbar input {
+            border: none;
+            background-color: transparent;
+            width: 300px;
+            padding: 8px 10px;
+            outline: none;
+            font-family: var(--font-body);
+        }
+
+        .profil-admin {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .profil-admin i {
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* --- PAGE HEADER --- */
+        .halaman-header {
+            padding: 30px 30px 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .judul-halaman h1 {
+            font-family: var(--font-heading);
+            color: var(--primary-dark);
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .judul-halaman p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .btn-save-main {
+            background-color: var(--primary-dark);
+            color: var(--accent);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(18, 33, 29, 0.2);
+        }
+
+        .btn-save-main:hover {
+            background-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* --- PROFILE LAYOUT (MENGGUNAKAN FLEXBOX) --- */
+        .profile-container {
+            display: flex;
+            flex-direction: row;
+            gap: 25px;
+            margin: 0 30px 30px 30px;
+        }
+
+        .left-column {
+            flex: 2; /* Mengambil ruang 2 bagian */
+        }
+
+        .right-column {
+            flex: 1; /* Mengambil ruang 1 bagian */
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .panel {
+            background-color: var(--bg-white);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .panel-header h2 {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .panel-header h2 i {
+            color: var(--primary);
+        }
+
+        /* --- FORM STYLES (MENGGUNAKAN FLEXBOX) --- */
+        .form-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .form-group {
+            flex: 1 1 calc(50% - 10px); /* Membagi 2 kolom, dikurangi jarak gap */
+            min-width: 200px; /* Batas minimum agar tidak terlalu kecil */
+        }
+
+        .form-group.full-width {
+            flex: 1 1 100%; /* Memenuhi seluruh lebar (1 kolom penuh) */
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group label span {
+            color: #ff4d4d;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .form-group input, 
+        .form-group textarea, 
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 14px;
+            color: var(--text-dark);
+            outline: none;
+            transition: all 0.3s;
+            background-color: #fafafa;
+        }
+
+        .input-wrapper input {
+            padding-left: 40px;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus, 
+        .form-group select:focus {
+            border-color: var(--primary);
+            background-color: var(--bg-white);
+            box-shadow: 0 0 0 3px rgba(45, 71, 63, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-hint {
+            display: block;
+            margin-top: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* --- UPLOAD AREA --- */
+        .upload-photo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .photo-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 15px;
+            border: 2px dashed var(--border-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            background-color: #f9f9f9;
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .photo-preview i {
+            font-size: 40px;
+            color: var(--border-color);
+            position: absolute;
+            z-index: 0;
+        }
+
+        .btn-upload {
+            background-color: var(--bg-body);
+            color: var(--primary-dark);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-upload:hover {
+            background-color: #c0c0c0;
+        }
+
+        /* --- SETTINGS TOGGLE --- */
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h4 {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .setting-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Responsive Update untuk Flexbox */
+        @media (max-width: 1024px) {
+            .profile-container { 
+                flex-direction: column; 
+            }
+        }
+
+        @media (max-width: 768px) {
+            aside { display: none; }
+            main { margin-left: 0; width: 100%; }
+            .halaman-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .header-actions { width: 100%; justify-content: flex-start; }
+            
+            /* Ubah form agar 1 kolom di layar kecil */
+            .form-group { 
+                flex: 1 1 100%; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div>
+            <div class="logo-aside">
+                <img src="https://cdn-icons-png.flaticon.com/512/5144/5144365.png" alt="Logo">
+                <div class="teks-logo">
+                    <h1>Admin Venue</h1>
+                    <p>Lap. Bulutangkis Aroepala</p>
+                </div>
+            </div>
+            <ul class="nav-aside">
+                <li><a href="#"><i class="fa-solid fa-house"></i>Ringkasan</a></li>
+                <li><a href="#"><i class="fa-solid fa-calendar-days"></i>Jadwal & Booking</a></li>
+                <li><a href="#"><i class="fa-solid fa-vector-square"></i>Fasilitas Lapangan</a></li>
+                <li><a href="#"><i class="fa-solid fa-wallet"></i>Pendapatan</a></li>
+                <li class="active"><a href="#"><i class="fa-solid fa-shop"></i>Profil Venue</a></li>
+            </ul>
+        </div>
+        <div class="logout-button">
+            <a href="#"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div class="searchbar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Cari pengaturan...">
+            </div>
+            <div class="profil-admin">
+                <i class="fa-solid fa-bell fa-xl"></i>
+                <i class="fa-solid fa-circle-user fa-2xl"></i>
+            </div>
+        </header>
+
+        <section class="halaman-header">
+            <div class="judul-halaman">
+                <h1>Profil Venue</h1>
+                <p>Kelola informasi publik, jam operasional, dan pengaturan pembayaran venue Anda.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn-save-main" onclick="simpanProfil()">
+                    <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
+                </button>
+            </div>
+        </section>
+
+        <section class="profile-container">
+            <div class="panel left-column">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-circle-info"></i> Informasi Umum</h2>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Nama Venue <span>*</span></label>
+                        <input type="text" value="Lapangan Bulutangkis Aroepala" placeholder="Masukkan nama venue...">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Deskripsi Singkat</label>
+                        <textarea placeholder="Ceritakan tentang fasilitas dan keunggulan venue Anda...">Lapangan bulutangkis dengan standar internasional BWF. Menyediakan karpet vinyl berkualitas, pencahayaan LED yang terang, dan fasilitas lengkap seperti ruang ganti dan kantin.</textarea>
+                        <span class="form-hint">Maksimal 300 karakter. Ditampilkan di halaman penyewaan pelanggan.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nomor Telepon / WhatsApp <span>*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <input type="text" value="0812-3456-7890" placeholder="08xx-xxxx-xxxx">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Username Instagram</label>
+                        <div class="input-wrapper">
+                            <i class="fa-brands fa-instagram"></i>
+                            <input type="text" value="@aroepala_badminton" placeholder="@username">
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Alamat Lengkap <span>*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <input type="text" value="Jl. Aroepala No. 45, Makassar, Sulawesi Selatan" placeholder="Masukkan alamat lengkap venue...">
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Link Google Maps</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-map"></i>
+                            <input type="url" value="https://maps.google.com/?q=aroepala" placeholder="https://maps.app.goo.gl/...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-image"></i> Logo Venue</h2>
+                    </div>
+                    <div class="upload-photo-container">
+                        <div class="photo-preview">
+                            <i class="fa-solid fa-building"></i>
+                            <img src="https://cdn-icons-png.flaticon.com/512/5144/5144365.png" alt="Logo Venue" id="previewImage">
+                        </div>
+                        <input type="file" id="uploadLogo" accept="image/*" style="display: none;">
+                        <button class="btn-upload" onclick="document.getElementById('uploadLogo').click()">Ganti Logo</button>
+                        <span class="form-hint" style="text-align: center;">Format: JPG, PNG, atau SVG.<br>Ukuran maksimal 2MB.</span>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-clock"></i> Jam Operasional</h2>
+                    </div>
+                    <div class="form-group">
+                        <label>Jam Buka</label>
+                        <input type="time" value="08:00">
+                    </div>
+                    <div class="form-group">
+                        <label>Jam Tutup</label>
+                        <input type="time" value="23:00">
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-gear"></i> Pengaturan Booking</h2>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Booking Online Aktif</h4>
+                            <p>Terima pesanan melalui aplikasi</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Wajib DP (Uang Muka)</h4>
+                            <p>Pelanggan wajib bayar minimal 50%</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Preview Foto Logo
+        document.getElementById('uploadLogo').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('previewImage').src = event.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Simulasi Simpan Profil
+        function simpanProfil() {
+            const btn = document.querySelector('.btn-save-main');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+            btn.style.opacity = '0.8';
+            btn.style.pointerEvents = 'none';
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Berhasil Disimpan';
+                btn.style.backgroundColor = '#00cc7d'; // success color
+                btn.style.color = '#12211d';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.backgroundColor = '';
+                    btn.style.color = '';
+                    btn.style.opacity = '1';
+                    btn.style.pointerEvents = 'auto';
+                }, 2000);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

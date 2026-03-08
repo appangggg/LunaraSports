@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard MSANTRI</title>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Google Fonts: Poppins & Amiri -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+      /* =========================================================
+         TEMA EMERALD ISLAMIC PREMIUM 
+         ========================================================= */
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Poppins', Helvetica, sans-serif;
+        color: #475569; /* Abu-abu slate, nyaman dibaca */
+        line-height: 1.6;
+        background-color: #FFFFFF;
+        overflow-x: hidden;
+      }
+
+      /* ================= HEADER & NAVIGASI ================= */
+      header {
+        top: 0;
+        z-index: 1000;
+        position: fixed;
+        width: 100%;
+        padding: 20px 50px;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        transition: background-color 0.4s ease-in-out, box-shadow 0.4s ease-in-out, padding 0.4s ease-in-out;
+      }
+
+      header.scrolled {
+        background-color: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 10px 30px rgba(5, 150, 105, 0.08); /* Glow hijau emerald samar */
+        padding: 15px 50px;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+      }
+
+      nav .logo {
+        font-weight: 700;
+        font-size: 26px;
+        color: #064E3B; /* Hijau Tua Pekat (Forest Green) */
+        letter-spacing: 1px;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      nav a {
+        position: relative;
+        padding: 8px 15px;
+        text-decoration: none;
+        color: #64748b;
+        font-weight: 500;
+        transition: 0.3s ease;
+      }
+
+      ul li a:not(.btn-nav):hover {
+        color: #064E3B;
+      }
+
+      /* Garis bawah animasi saat hover */
+      ul li a:not(.btn-nav)::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 50%;
+        background-color: #10B981; /* Hijau Emerald Terang */
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+
+      ul li a:not(.btn-nav):hover::after {
+        width: 80%;
+      }
+
+      /* Tombol Daftar di Navbar */
+      .btn-nav {
+        background: linear-gradient(135deg, #10B981, #059669);
+        color: white !important;
+        border-radius: 50px;
+        padding: 10px 25px;
+        font-weight: 600;
+        box-shadow: 0 5px 15px rgba(5, 150, 105, 0.2);
+        margin-left: 10px;
+      }
+      .btn-nav:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+      }
+
+      /* ================= HERO SECTION ================= */
+      .hero {
+        text-align: center;
+        padding: 20px;
+        /* Lapisan overlay agar teks terbaca jelas & gambar pola menjadi tekstur mewah */
+        background-image: 
+          linear-gradient(135deg, rgba(236, 253, 245, 0.85), rgba(248, 250, 252, 0.98)),
+          url('https://www.transparenttextures.com/patterns/arabesque.png'); /* Pattern islami fallback */
+        background-size: cover;
+        background-position: center;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+      }
+
+      .hero-subtitle {
+        font-family: 'Amiri', serif;
+        font-weight: 400;
+        font-size: 32px;
+        color: #059669; /* Deep Emerald */
+        margin-bottom: 10px;
+      }
+
+      .hero h1 {
+        font-family: 'Amiri', serif;
+        font-size: 60px;
+        line-height: 1.2;
+        color: #064E3B;
+        margin: 15px 0;
+      }
+
+      .hero h1 span {
+        color: #10B981; /* Highlight Miftahul Jannah */
+      }
+
+      .hero p {
+        font-size: 18px;
+        color: #475569;
+        margin-bottom: 30px;
+      }
+
+      /* ================= TOMBOL CTA ================= */
+      .cta {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #10B981, #059669);
+        color: white;
+        padding: 18px 40px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        box-shadow: 0 10px 25px rgba(5, 150, 105, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(5, 150, 105, 0.4);
+        background: linear-gradient(135deg, #059669, #047857);
+      }
+
+      .btn-outline {
+        border: 2px solid #10B981;
+        color: #059669;
+        background-color: transparent;
+        padding: 18px 40px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-outline:hover {
+        background: linear-gradient(135deg, #10B981, #059669);
+        color: white;
+        border-color: transparent;
+        box-shadow: 0 10px 25px rgba(5, 150, 105, 0.25);
+        transform: translateY(-3px);
+      }
+
+      /* ================= SECTION KEDUA ================= */
+      .kedua {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        padding: 80px 50px;
+        box-sizing: border-box;
+        background-color: #F8FAFC; 
+        /* Mesh Gradient Glow bernuansa hijau */
+        background-image: 
+          radial-gradient(at 0% 0%, rgba(5, 150, 105, 0.05) 0px, transparent 50%),
+          radial-gradient(at 100% 100%, rgba(6, 78, 59, 0.04) 0px, transparent 50%);
+      }
+
+      .utama1 {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .container {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 30px;
+        align-items: stretch;
+      }
+
+      .grid-item {
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        transition: all 0.4s ease;
+        background-color: #ffffff;
+        border: 1px solid rgba(226, 232, 240, 0.6);
+      }
+
+      .grid-item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(5, 150, 105, 0.08); /* Glow hijau saat disorot */
+      }
+
+      .utama {
+        grid-row: span 3;
+      }
+
+      .utama .section-title {
+        font-family: 'Amiri', serif;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #064E3B;
+        font-size: 55px;
+        line-height: 1.2;
+      }
+
+      .utama .section-description {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #475569;
+        margin-top: 20px;
+      }
+
+      .fa-solid {
+        color: white;
+        padding: 15px;
+        border-radius: 50%;
+        margin-right: 20px;
+        background: linear-gradient(135deg, #10B981, #059669);
+        box-shadow: 0 5px 15px rgba(5, 150, 105, 0.3);
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .grid-item-small {
+        border-left: 4px solid #10B981; /* Garis aksen hijau emerald */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .grid-item-small h3 {
+        font-family: 'Amiri', serif;
+        font-size: 24px;
+        font-weight: 600;
+        color: #064E3B;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+      }
+
+      .grid-item-small p {
+        font-size: 15px;
+        color: #64748b;
+        line-height: 1.6;
+      }
+
+      /* ================= SECTION 3 ================= */
+      .ketiga {
+        padding: 100px 50px;
+        background-color: #ffffff;
+        background-image: 
+          radial-gradient(at 50% 0%, rgba(5, 150, 105, 0.04) 0px, transparent 60%),
+          radial-gradient(at 50% 100%, rgba(6, 78, 59, 0.03) 0px, transparent 60%);
+      }
+
+      .Utama2 h1, .Utama3 h1 {
+        text-align: center;
+        font-family: 'Amiri', serif;
+        font-size: 45px;
+        color: #064E3B;
+        margin-bottom: 15px;
+      }
+
+      .section-title1 p, .section-title2 p {
+        text-align: center;
+        font-size: 18px;
+        color: #64748b;
+        margin-bottom: 60px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .bungkus {
+        display: flex;
+        gap: 25px;
+        justify-content: center;
+        flex-wrap: wrap;
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+
+      .box {
+        background-color: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(209, 250, 229, 0.8); /* Border mint memudar */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        padding: 40px 30px;
+        width: 300px;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.4s ease;
+      }
+
+      .box:hover {
+        border-color: #34D399; /* Emerald muda hover */
+        box-shadow: 0 20px 40px rgba(5, 150, 105, 0.1);
+        transform: translateY(-10px);
+      }
+
+      .dalam1 { margin-bottom: 20px; }
+      .dalam2 { margin-bottom: 20px; flex-grow: 1; }
+      
+      .dalam1 p {
+        font-size: 12px;
+        font-weight: 700;
+        color: #059669;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+      }
+
+      .dalam1 h3 {
+        font-family: 'Amiri', serif;
+        font-weight: bold;
+        font-size: 26px;
+        color: #064E3B;
+      }
+
+      .box span {
+        font-size: 14px;
+        color: #64748b;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      
+      .box span i {
+        color: #F59E0B; /* Bintang emas - tetap dipertahankan karena cocok */
+        background: transparent;
+        padding: 0;
+        box-shadow: none;
+        width: auto; height: auto;
+      }
+
+      .dalam3 {
+        padding-top: 20px;
+        border-top: 1px solid #E2E8F0;
+        text-align: center;
+      }
+
+      .dalam3 a {
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 600;
+        color: #059669;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: 0.3s;
+      }
+
+      .dalam3 a:hover {
+        color: #064E3B;
+      }
+
+      .fa-angle-right {
+        background: transparent;
+        color: inherit;
+        box-shadow: none;
+        padding: 0;
+        width: auto; height: auto;
+      }
+
+      /* ================= SECTION 4 ================= */
+      .keempat {
+        min-height: 100vh;
+        width: 100%;
+        background-color: #F8FAFC;
+        padding: 100px 50px;
+        background-image: 
+          radial-gradient(at 100% 0%, rgba(5, 150, 105, 0.05) 0px, transparent 50%),
+          radial-gradient(at 0% 100%, rgba(6, 78, 59, 0.04) 0px, transparent 50%);
+      }
+
+      .bungkus1 {
+        display: flex;
+        gap: 25px;
+        justify-content: center;
+        flex-wrap: wrap;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .box1 {
+        background-color: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(209, 250, 229, 0.8);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        padding: 40px 30px;
+        width: 280px;
+        border-radius: 20px;
+        transition: all 0.4s ease;
+        text-align: center;
+      }
+
+      .box1:hover {
+        border-color: #34D399;
+        box-shadow: 0 20px 40px rgba(5, 150, 105, 0.1);
+        transform: translateY(-10px);
+      }
+
+      .box1 img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        border: 4px solid #D1FAE5; /* Frame foto kehijauan lembut */
+        padding: 4px;
+        background: white;
+      }
+
+      .boxsatu h3 {
+        font-family: 'Amiri', serif;
+        font-size: 24px;
+        color: #064E3B;
+        font-weight: bold;
+      }
+
+      .boxsatu p {
+        color: #059669;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+      }
+
+      .boxdua {
+        font-size: 15px;
+        color: #475569;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- SECTION HERO -->
+    <section>
+      <header>
+        <nav> 
+          <div class="logo">MSANTRI</div>
+          <ul>
+            <li><a href="index.php">Beranda</a></li>
+            <li><a href="tentang.php">Tentang</a></li>
+            <li><a href="informasi.php">Informasi</a></li>
+            <li><a href="admin.php">Admin</a></li>
+            <li><a href="kontak.php">Kontak</a></li>
+            <li>
+              <!-- Mengganti style inline dengan class .btn-nav -->
+              <a href="daftar.php" class="btn-nav">Daftar Sekarang</a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+      
+      <div class="hero">
+        <div class="hero-subtitle">Mari memperindah bacaan Al-Quran</div>
+        <h1>
+          Tempat Pengajian <br />
+          <span>Miftahul Jannah</span>
+        </h1>
+        <p>
+          Saat ini terdapat <strong>124</strong> Santri yang terdaftar pada tempat pengajian ini
+        </p>
+
+        <div class="cta">
+          <a href="databasekdr.html" class="btn-primary">Cek Progres Santri</a>
+          <a href="#program" class="btn-outline">Lihat Program</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION KEDUA -->
+    <section class="kedua">
+      <div class="utama1">
+        <div class="container">
+          <!-- Item Kiri (Besar) -->
+          <div class="grid-item utama">
+            <h1 class="section-title">
+              Membangun Generasi <br />
+              Cinta Al-Quran
+            </h1>
+            <p class="section-description">
+              Kami berdedikasi untuk menyediakan pendidikan Al-Quran berkualitas
+              tinggi bagi semua kalangan usia. Visi kami adalah mencetak
+              generasi yang tidak hanya pandai membaca Al-Quran, tetapi juga
+              memahami dan mengamalkannya dalam kehidupan sehari-hari.
+            </p>
+            <p class="section-description">
+              Dengan pendekatan yang ramah dan suportif, kami percaya setiap orang 
+              memiliki kesempatan untuk menjadi sahabat Al-Quran. Kurikulum kami 
+              dirancang khusus menyesuaikan kemampuan santri dari tahap iqra hingga tahfidz.
+            </p>
+          </div>
+
+          <!-- Item Kanan Atas -->
+          <div class="grid-item grid-item-small">
+            <h3><i class="fa-solid fa-user-group"></i>Pengajar Bersanad</h3>
+            <p>Dibimbing langsung oleh ustadz dan ustadzah yang memiliki sanad keilmuan yang jelas.</p>
+          </div>
+
+          <!-- Item Kanan Tengah -->
+          <div class="grid-item grid-item-small">
+            <h3><i class="fa-solid fa-book-open"></i>Metode Modern</h3>
+            <p>Kurikulum disusun sistematis memudahkan pemula hingga tingkat lanjut.</p>
+          </div>
+
+          <!-- Item Kanan Bawah -->
+          <div class="grid-item grid-item-small">
+            <h3><i class="fa-solid fa-star"></i>Fasilitas Nyaman</h3>
+            <p>Ruang kelas ber-AC, multimedia learning, dan lingkungan yang kondusif.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION KETIGA (PROGRAM) -->
+    <section class="ketiga" id="program">
+      <div class="Utama2">
+        <h1>Program Unggulan</h1>
+      </div>
+      <div class="section-title1">
+        <p>
+          Pilih program yang sesuai dengan kebutuhan dan tingkatan kemampuan
+          Anda.
+        </p>
+      </div>
+      <div class="bungkus">
+        <div class="box satu">
+          <div class="dalam1">
+            <p>PEMULA - MENENGAH</p>
+            <h3>Kelas Tahsin</h3>
+          </div>
+          <div class="dalam2">
+            <p>Memperbaiki bacaan Al-Quran sesuai kaidah tajwid yang benar.</p>
+          </div>
+          <span><i class="fa-solid fa-star"></i> Selasa & Jumat, 16.00 WIB</span>
+          <div class="dalam3">
+            <a href="#">Selengkapnya <i class="fa-solid fa-angle-right"></i></a>
+          </div>
+        </div>
+        
+        <div class="box dua">
+          <div class="dalam1">
+            <p>SEMUA LEVEL</p>
+            <h3>Kelas Tahfidz</h3>
+          </div>
+          <div class="dalam2">
+            <p>Program menghafal Al-Quran dengan target hafalan yang terukur.</p>
+          </div>
+          <span><i class="fa-solid fa-star"></i> Senin & Kamis, 16.00 WIB</span>
+          <div class="dalam3">
+            <a href="#">Selengkapnya <i class="fa-solid fa-angle-right"></i></a>
+          </div>
+        </div>
+        
+        <div class="box tiga">
+          <div class="dalam1">
+            <p>LANJUTAN</p>
+            <h3>Kelas Tilawah</h3>
+          </div>
+          <div class="dalam2">
+            <p>Mempelajari seni membaca Al-Quran dengan irama (maqamat).</p>
+          </div>
+          <span><i class="fa-solid fa-star"></i> Rabu & Sabtu, 09.00 WIB</span>
+          <div class="dalam3">
+            <a href="#">Selengkapnya <i class="fa-solid fa-angle-right"></i></a>
+          </div>
+        </div>
+        
+        <div class="box empat">
+          <div class="dalam1">
+            <p>UMUM</p>
+            <h3>Tafsir Quran</h3>
+          </div>
+          <div class="dalam2">
+            <p>Mengkaji makna dan kandungan ayat-ayat suci Al-Quran.</p>
+          </div>
+          <span><i class="fa-solid fa-star"></i> Ahad, 08.00 WIB</span>
+          <div class="dalam3">
+            <a href="#">Selengkapnya <i class="fa-solid fa-angle-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION KEEMPAT (PENGAJAR) -->
+    <section class="keempat">
+      <div class="Utama3">
+        <h1>Para Pengajar Kami</h1>
+      </div>
+      <div class="section-title2">
+        <p>
+          Belajar langsung dari para asatidz yang berpengalaman dan memiliki sanad keilmuan.
+        </p>
+      </div>
+      
+      <div class="bungkus1">
+        <div class="box1 satu1">
+          <!-- Menggunakan API UI Avatars sebagai placeholder gambar agar tampil bagus (warna diubah ke varian hijau) -->
+          <img src="https://ui-avatars.com/api/?name=Ustadz+Abdullah&background=059669&color=fff&size=150" alt="ustad1" />
+          <div class="boxsatu">
+            <h3>Ustadz Abdullah</h3>
+            <p>PENGAJAR TAHSIN & TAJWID</p>
+          </div>
+          <div class="boxdua">
+            Lulusan Universitas Al-Azhar Kairo, bersanad Hafs 'an Ashim.
+          </div>
+        </div>
+        
+         <div class="box1 dua2">
+          <img src="https://ui-avatars.com/api/?name=Ustadzah+Fatimah&background=10B981&color=fff&size=150" alt="ustadzah2" />
+          <div class="boxsatu">
+            <h3>Ustadzah Fatimah</h3>
+            <p>PENGAJAR TAHFIDZ ANAK</p>
+          </div>
+          <div class="boxdua">
+            Hafidzah 30 Juz dengan pengalaman mengajar anak lebih dari 10 tahun.
+          </div>
+        </div>
+        
+         <div class="box1 tiga3">
+          <img src="https://ui-avatars.com/api/?name=Ustadz+Hidayat&background=064E3B&color=fff&size=150" alt="ustad3" />
+          <div class="boxsatu">
+            <h3>Ustadz Hidayat</h3>
+            <p>PENGAJAR TILAWAH</p>
+          </div>
+          <div class="boxdua">
+            Qori Nasional, mengajarkan seni bacaan Al-Quran dengan indah.
+          </div>
+        </div>
+        
+         <div class="box1 empat4">
+          <img src="https://ui-avatars.com/api/?name=Ustadzah+Aisyah&background=34D399&color=fff&size=150" alt="ustadzah4" />
+          <div class="boxsatu">
+            <h3>Ustadzah Aisyah</h3>
+            <p>PENGAJAR TAHSIN DEWASA</p>
+          </div>
+          <div class="boxdua">
+            Spesialis pengajaran metode cepat membaca Al-Quran untuk dewasa.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Script untuk Navbar Scroll -->
+    <script>
+      window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        // Jika layar di-scroll lebih dari 50 pixel ke bawah
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled'); // Tambahkan bayangan & warna background
+        } else {
+          header.classList.remove('scrolled'); // Kembalikan jadi transparan
+        }
+      });
+    </script>
+  </body>
+</html>

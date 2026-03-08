@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - Lunara Sports</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poetsen+One&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#12211d',
+                            primary: '#2d473f',
+                            light: '#1f7a63',
+                            accent: '#00ff9d',
+                            accentHover: '#00cc7d',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Poetsen One"', 'sans-serif'],
+                        body: ['"Poppins"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .font-heading { font-family: 'Poetsen One', sans-serif; letter-spacing: 0.5px; }
+        
+        /* Custom Input Styles */
+        .input-field {
+            @apply w-full bg-gray-50 border border-gray-200 text-gray-800 rounded-xl px-4 py-3 pl-11 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors;
+        }
+
+        .input-icon {
+            @apply absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400;
+        }
+        
+        /* Shadow for button */
+        .shadow-glow {
+            box-shadow: 0 4px 20px rgba(0, 255, 157, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen flex text-gray-800 antialiased selection:bg-brand-accent selection:text-brand-dark">
+
+    <!-- LEFT SIDE: Image / Branding (Hidden on Mobile) -->
+    <div class="hidden lg:flex lg:w-1/2 relative bg-brand-dark items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1551280857-2b9bbe5240dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="" class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/80 to-transparent"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 p-12 max-w-lg text-center">
+            <div class="w-16 h-16 bg-brand-accent rounded-2xl flex items-center justify-center mx-auto mb-6 transform rotate-12 shadow-glow">
+                <i class="fa-solid fa-bolt text-brand-dark text-3xl -rotate-12"></i>
+            </div>
+            <h1 class="text-5xl text-white font-heading mb-4">Lunara<span class="text-brand-accent">Sports</span></h1>
+            <p class="text-gray-300 text-lg leading-relaxed">
+                Platform booking lapangan olahraga digital terbesar. Satu akun untuk akses ke berbagai arena favoritmu tanpa ribet.
+            </p>
+            
+            <!-- Small Stats -->
+            <div class="flex justify-center gap-8 mt-10">
+                <div>
+                    <h4 class="text-brand-accent font-heading text-2xl">50+</h4>
+                    <span class="text-gray-400 text-sm">Mitra Lapangan</span>
+                </div>
+                <div>
+                    <h4 class="text-brand-accent font-heading text-2xl">100%</h4>
+                    <span class="text-gray-400 text-sm">Transaksi Aman</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE: Login Form -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 relative">
+        
+        <!-- Mobile Logo (Visible only on small screens) -->
+        <div class="absolute top-6 left-6 lg:hidden flex items-center gap-2">
+            <div class="w-8 h-8 bg-brand-accent rounded-lg flex items-center justify-center shadow-glow">
+                <i class="fa-solid fa-bolt text-brand-dark text-sm"></i>
+            </div>
+            <span class="font-heading text-xl text-brand-dark">Lunara<span class="text-brand-primary">Sports</span></span>
+        </div>
+
+        <!-- Form Container -->
+        <div class="w-full max-w-md">
+            <!-- Header -->
+            <div class="mb-10 text-center lg:text-left mt-10 lg:mt-0">
+                <h2 class="text-3xl font-heading text-brand-dark mb-2">Selamat Datang! 👋</h2>
+                <p class="text-gray-500 text-sm">Silakan masuk ke akun Anda untuk melanjutkan booking lapangan atau mengelola venue.</p>
+            </div>
+
+            <!-- Login Form -->
+            <form action="#" method="POST" class="space-y-5">
+                
+                <!-- Email Input -->
+                <div class="relative">
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email / Username</label>
+                    <div class="relative">
+                        <i class="fa-regular fa-envelope input-icon"></i>
+                        <input type="email" id="email" name="email" placeholder="contoh@email.com" class="input-field" required>
+                    </div>
+                </div>
+
+                <!-- Password Input -->
+                <div class="relative">
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Kata Sandi</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="password" name="password" placeholder="••••••••" class="input-field" required>
+                        <!-- Toggle Password Visibility -->
+                        <button type="button" onclick="togglePassword()" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-brand-primary transition-colors focus:outline-none">
+                            <i id="eye-icon" class="fa-regular fa-eye-slash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input type="checkbox" class="w-4 h-4 text-brand-primary bg-gray-100 border-gray-300 rounded focus:ring-brand-primary focus:ring-2 accent-brand-primary cursor-pointer">
+                        <span class="text-gray-600 group-hover:text-brand-dark transition-colors">Ingat Saya</span>
+                    </label>
+                    <a href="#" class="text-brand-primary font-medium hover:text-brand-dark transition-colors">Lupa Sandi?</a>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-brand-dark text-brand-accent font-bold rounded-xl py-3.5 mt-4 hover:bg-brand-primary hover:text-white transform hover:-translate-y-0.5 transition-all duration-300 shadow-lg">
+                    Masuk ke Akun
+                </button>
+
+                <!-- Divider -->
+                <div class="relative flex items-center py-4">
+                    <div class="flex-grow border-t border-gray-200"></div>
+                    <span class="flex-shrink-0 mx-4 text-gray-400 text-sm">atau masuk dengan</span>
+                    <div class="flex-grow border-t border-gray-200"></div>
+                </div>
+
+                <!-- Google Login Button -->
+                <button type="button" class="w-full bg-white border border-gray-200 text-gray-700 font-medium rounded-xl py-3 flex items-center justify-center gap-3 hover:bg-gray-50 transition-colors">
+                    <img src="https://api.iconify.design/flat-color-icons:google.svg" alt="Google" class="w-5 h-5">
+                    Google
+                </button>
+
+            </form>
+
+            <!-- Footer Link -->
+            <p class="mt-8 text-center text-sm text-gray-600">
+                Belum punya akun? 
+                <a href="#" class="text-brand-primary font-bold hover:underline">Daftar Sekarang</a>
+            </p>
+            
+            <!-- Mitra Link (Untuk Admin Lapangan) -->
+            <p class="mt-4 text-center text-xs text-gray-400">
+                Apakah Anda pengelola lapangan? <a href="#" class="hover:text-brand-dark underline">Daftar sebagai Mitra</a>
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Toggle Password Script -->
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eye-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            }
+        }
+    </script>
+</body>
+</html>

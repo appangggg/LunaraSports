@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Lunara Sports</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poetsen+One&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+        /* VARIABLES & RESET (Diambil dari style Anda) */
+        :root {
+            --primary-dark: #12211d;
+            --primary: #2d473f;
+            --primary-light: #1f7a63;
+            --accent: #00ff9d;
+            --accent-hover: #00cc7d;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --bg-light: #f4f4f4;
+            --font-heading: 'Poetsen One', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --radius: 15px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: var(--primary);
+            padding: 15px 50px;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.5);
+            position: fixed;
+            width: 100%;
+            z-index: 1000; 
+            top: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 15px;
+            letter-spacing: 2px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: 50px;
+            object-fit: contain;
+        }
+
+        .logo h1 {
+            font-family: var(--font-heading);
+            font-weight: normal;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin: 0 18px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: bold;
+            font-size: 14px;
+            font-family: var(--font-body);
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--accent);
+        }
+
+        .profil {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ABOUT HERO SECTION */
+        .about-hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            padding: 160px 5% 100px;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .badge-about {
+            display: inline-block;
+            padding: 8px 20px;
+            background-color: rgba(0, 255, 157, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .about-hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            font-weight: normal;
+        }
+
+        .about-hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* STATS SECTION */
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: -50px auto 60px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--primary-light);
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* STORY SECTION */
+        .about-story {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 5% 100px;
+        }
+
+        .story-img {
+            flex: 1;
+            position: relative;
+        }
+
+        .story-img img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            object-fit: cover;
+            aspect-ratio: 4/3;
+        }
+
+        .story-img::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--accent);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .story-text {
+            flex: 1;
+        }
+
+        .story-text h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+            font-weight: normal;
+        }
+
+        .story-text p {
+            margin-bottom: 20px;
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* VALUES SECTION */
+        .about-values {
+            background-color: var(--primary-dark);
+            padding: 100px 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .about-values h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .about-values > p {
+            margin-bottom: 60px;
+            color: #ccc;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px 30px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .value-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+            background: rgba(0, 255, 157, 0.1);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+        }
+
+        .value-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .value-card p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color:#101f1a;
+            display: flex;
+            padding: 50px 5%;
+            justify-content: space-around;
+            flex-wrap: wrap; 
+            gap: 30px;
+        }
+
+        .footerlogo {
+            display: flex;
+            color: var(--text-light);
+            font-family: var(--font-heading);
+            align-self: flex-start;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footerlogo img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .footerlogo h1 { font-weight: normal; }
+
+        .alamat {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .footer-col {
+            min-width: 250px;
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .contact-item i {
+            font-size: 20px;
+            margin-right: 15px;
+            width: 25px;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            nav { display: none; /* Idealnya diganti menu hamburger */ }
+            .about-hero h1 { font-size: 2.5rem; }
+            .about-story { flex-direction: column; gap: 40px; }
+            .story-img::after { display: none; }
+            .about-stats { margin: -30px 20px 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <!-- Fallback icon in case logo.png doesn't load -->
+            <img src="assets/img/logo.png" alt="Logo Lunara" onerror="this.src='https://cdn-icons-png.flaticon.com/512/8800/8800542.png'">
+            <h1>Lunara Sports</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="carilapangan1.html">Cari Lapangan</a></li>
+                <li><a href="about.html" class="active">Tentang Kami</a></li>
+            </ul>
+        </nav>
+        <div class="profil">
+            <i class="fa-solid fa-user" style="color: var(--primary);"></i>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="about-hero">
+            <div class="badge-about">Lebih Kenal, Lebih Dekat</div>
+            <h1>Menghubungkan Anda <br>dengan Arena Bermain</h1>
+            <p>Lunara Sports adalah platform terdepan yang mendigitalisasi cara Anda mencari, membandingkan, dan memesan fasilitas olahraga di seluruh Indonesia tanpa ribet.</p>
+        </section>
+
+        <!-- STATS SECTION -->
+        <section class="about-stats">
+            <div class="stat-item">
+                <h3>10K+</h3>
+                <p>Pengguna Aktif</p>
+            </div>
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Mitra Lapangan</p>
+            </div>
+            <div class="stat-item">
+                <h3>25+</h3>
+                <p>Kota Terjangkau</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Booking Online</p>
+            </div>
+        </section>
+
+        <!-- STORY SECTION -->
+        <section class="about-story">
+            <div class="story-img">
+                <!-- Menggunakan gambar placeholder HD berkualitas tinggi -->
+                <img src="https://images.unsplash.com/photo-1574629810360-7efbb1b37f46?auto=format&fit=crop&q=80&w=1000" alt="Bermain Futsal Lunara Sports">
+            </div>
+            <div class="story-text">
+                <h2>Berawal dari Sebuah Masalah Sederhana</h2>
+                <p>Kami sangat memahami betapa frustrasinya proses pemesanan lapangan olahraga secara tradisional. Anda harus menelepon satu per satu pemilik lapangan, menunggu konfirmasi WhatsApp yang lama, hingga mengalami masalah jadwal bentrok (<i>double-booking</i>) saat tiba di lokasi.</p>
+                <p>Dilatarbelakangi oleh kecintaan kami pada olahraga, <b>Lunara Sports</b> didirikan. Kami hadir bukan sekadar sebagai aplikasi, melainkan solusi menyeluruh yang menjembatani para penggemar olahraga dengan pemilik fasilitas lapangan.</p>
+                <p>Kini, mengatur jadwal Futsal, Mini Soccer, Badminton, Padel, hingga Basket menjadi semudah menyentuh layar smartphone Anda. Semuanya transparan, cepat, dan otomatis.</p>
+            </div>
+        </section>
+
+        <!-- VALUES SECTION -->
+        <section class="about-values">
+            <h2>Nilai Utama Kami</h2>
+            <p>Tiga pilar yang menjadi pondasi kuat layanan Lunara Sports kepada seluruh pengguna.</p>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h3>Cepat & Real-Time</h3>
+                    <p>Sinkronisasi langsung dengan jadwal lapangan. Tidak ada lagi miskomunikasi jadwal. Anda melihat slot kosong? Anda bisa langsung mem-bookingnya detik itu juga.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Aman & Transparan</h3>
+                    <p>Pembayaran langsung terintegrasi dengan berbagai metode E-Wallet dan Bank Digital. Harga yang tampil adalah harga pasti, lengkap dengan rincian tanpa biaya tersembunyi.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-people-group"></i>
+                    <h3>Mendukung Komunitas</h3>
+                    <p>Kami hadir untuk menumbuhkan gaya hidup sehat. Melalui rating dan ulasan jujur, kami membantu komunitas pemain menemukan fasilitas dengan standar kualitas terbaik.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-col">
+            <h3 class="footer-title">KONTAK KAMI</h3>
+            <div class="contact-list">
+                <div class="contact-item">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>0821-9668-3781</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>0821-9668-3781</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>halo@lunarasports.com</span>
+                </div>
+            </div>
+        </div>
+  
+        <div class="footer-col">
+            <h3 class="footer-title">ALAMAT</h3>
+            <p class="alamat">
+                Jl. Veteran Bakung, Samata,<br />
+                Kec. Somba Opu, Kabupaten<br />
+                Gowa, Sulawesi Selatan<br />
+                90221
+            </p>
+        </div>
+
+        <div class="footerlogo">
+            <img src="assets/img/logo.png" alt="" onerror="this.src='https://cdn-icons-png.flaticon.com/512/8800/8800542.png'">
+            <h1>Lunara Sports</h1>
+        </div>
+    </footer>
+
+</body>
+</html>
